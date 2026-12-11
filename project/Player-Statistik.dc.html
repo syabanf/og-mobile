@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Player · Statistik & badge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+.num{font-family:'IBM Plex Mono',monospace;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+  <div><span class="lbl">Musim perdana · 6 laga</span><h1 style="margin: 2px 0 0; font-size: 32px; font-weight: 700; line-height: 1; text-transform: uppercase">Statistik</h1></div>
+  <a href="Player-Riwayat.dc.html" class="pill" style="background: #111111; color: #ffffff">Riwayat laga & training ↗</a>
+</div>
+
+<div style="background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); color: #ffffff; border-radius: 22px; padding: 14px 18px; display: flex; gap: 16px; align-items: center">
+  <svg width="82" height="82" viewBox="0 0 96 96" role="img" aria-label="Skor OBL 74 dari 100" style="flex: none">
+    <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="9"/>
+    <circle cx="48" cy="48" r="40" fill="none" stroke="#E5582B" stroke-width="9" stroke-linecap="round" stroke-dasharray="186 252" transform="rotate(-90 48 48)"/>
+    <text x="48" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="26" font-weight="600" fill="#ffffff">74</text>
+    <text x="48" y="66" text-anchor="middle" font-family="Barlow, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#BDB7B0">SKOR OBL</text>
+  </svg>
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #F29A74">LEVEL KELAS BERIKUTNYA</span>
+    <span style="font-size: 22px; font-weight: 700; text-transform: uppercase; line-height: 1">Development</span>
+    <div style="display: flex; gap: 4px"><span style="flex: 1; height: 4px; border-radius: 2px; background: #E5582B"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: #E5582B"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.15)"></span></div>
+    <span style="font-size: 12.5px; color: #CFC8C0; line-height: 1.3">Naik 6 poin sejak laga 1. Fokus: tembakan 3 poin.</span>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+  <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4">
+    <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 26px; border-radius: 8px; background: {{ t.tint }}; color: {{ t.ink }}; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ t.code }}</span><span class="mut" style="font-size: 12px; font-weight: 600">{{ t.label }}</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between"><span class="num" style="font-size: 26px; font-weight: 600; line-height: 1">{{ t.value }}</span><span style="font-size: 11px; font-weight: 600; color: {{ t.deltaColor }}">{{ t.delta }}</span></div>
+      <svg width="100%" height="16" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{ t.spark }}" fill="none" stroke="{{ t.line }}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+  </sc-for>
+</div>
+
+<div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="lbl">Poin per laga</span><span class="num mut" style="font-size: 12px">1 titik = 2 PTS</span></div>
+  <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ cols }}" as="c" hint-placeholder-count="6">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+        <span class="num" style="font-size: 11px; font-weight: 600; color: {{ c.labelColor }}">{{ c.pts }}</span>
+        <div style="display: grid; grid-template-columns: repeat(4, 6px); gap: 3px">
+          <sc-for list="{{ c.dots }}" as="d" hint-placeholder-count="24"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ d.bg }}"></span></sc-for>
+        </div>
+        <span class="mut" style="font-size: 11px; font-weight: 600">L{{ c.n }}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+
+<a href="Player-Badge.dc.html" class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 12px">
+  <span style="width: 36px; height: 36px; border-radius: 50%; background: #111111; color: #E3B341; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">ME</span>
+  <span style="flex: 1"><b style="display: block; font-size: 14px">Badge 9 / 34</b><span class="mut" style="font-size: 12px">Mata Elang naik ke Emas</span></span>
+  <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em">LIHAT ↗</span>
+</a>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Player-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Player-Passport.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a4 4 0 0 1 7 0M15 10h3M15 14h3"/></svg>Paspor</a>
+<a class="tab" href="Player-Kompetisi.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Kompetisi</a>
+<a class="tab on" href="Player-Statistik.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</a>
+<a class="tab" href="Player-Wallet.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Wallet</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const spark = (vals) => {
+      const lo = Math.min(...vals), hi = Math.max(...vals);
+      return vals.map((v, i) => (i * 100 / (vals.length - 1)).toFixed(1) + ',' + (21 - ((v - lo) / (hi - lo || 1)) * 18).toFixed(1)).join(' ');
+    };
+    const up = '#1E6B3A', down = '#A3350F';
+    const tiles = [
+      { code: 'PTS', label: 'Poin / laga', value: '12.4', delta: '▲ 2.1', up: true, series: [8, 10, 14, 11, 15, 16] },
+      { code: 'AST', label: 'Assist / laga', value: '5.3', delta: '▲ 0.8', up: true, series: [4, 5, 6, 4, 6, 7] },
+      { code: 'REB', label: 'Rebound / laga', value: '4.1', delta: '▼ 0.4', up: false, series: [5, 4, 5, 3, 4, 3] },
+      { code: 'FG', label: 'Akurasi FG', value: '38%', delta: '▲ 3%', up: true, series: [31, 35, 36, 34, 40, 42] }
+    ];
+    const pts = [8, 10, 14, 11, 15, 16];
+    return {
+      tiles: tiles.map((t, i) => ({
+        ...t, spark: spark(t.series), deltaColor: t.up ? up : down,
+        tint: i === 0 ? '#C94417' : 'rgba(17,17,17,0.07)', ink: i === 0 ? '#ffffff' : '#111111',
+        line: i === 0 ? '#C94417' : '#111111'
+      })),
+      cols: pts.map((p, i) => {
+        const on = Math.round(p / 2), last = i === pts.length - 1;
+        return {
+          n: i + 1, pts: p, labelColor: last ? '#A3350F' : '#57524D',
+          // 6 rows x 4 columns, filled from the bottom
+          dots: Array.from({ length: 24 }, (_, k) => ({ bg: 23 - k < on ? (last ? '#C94417' : '#111111') : 'rgba(17,17,17,0.1)' }))
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

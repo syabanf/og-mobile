@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Coach · Profil pemain & wali</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+.num{font-family:'IBM Plex Mono',monospace;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+  <a href="Coach-Asesmen.dc.html" aria-label="Kembali" class="chip" style="width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center">←</a>
+  <span class="lbl" style="flex: 1">Profil pemain · U15</span>
+  <a href="Coach-Game.dc.html" class="pill" style="background: #111111; color: #ffffff">Beri feedback ↗</a>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px">
+  <img src="img/av-raka.jpg" alt="Raka Pratama" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover">
+  <div style="flex: 1"><div style="font-size: 24px; font-weight: 700; line-height: 1.05; text-transform: uppercase">Raka Pratama</div><div class="mut" style="font-size: 13px">#7 · Point guard · 14 th · 168 cm</div></div>
+  <div style="text-align: center; background: #111111; color: #ffffff; border-radius: 14px; padding: 6px 10px"><div class="num" style="font-size: 20px; font-weight: 600; line-height: 1">74</div><div style="font-size: 9px; font-weight: 600; letter-spacing: 0.12em; color: #F29A74">SKOR</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+  <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+    <div class="card" style="padding: 10px 6px; text-align: center; border-radius: 16px"><div class="num" style="font-size: 19px; font-weight: 600">{{ s.v }}</div><div class="mut" style="font-size: 11px; font-weight: 600">{{ s.k }}</div></div>
+  </sc-for>
+</div>
+
+<div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; justify-content: space-between"><span class="lbl">Kehadiran training</span><span class="num" style="font-size: 13px; font-weight: 600">11 / 12</span></div>
+  <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px">
+    <sc-for list="{{ attend }}" as="a" hint-placeholder-count="12"><span style="height: 8px; border-radius: 4px; background: {{ a.bg }}"></span></sc-for>
+  </div>
+  <div class="mut" style="font-size: 12px">Izin 07 Des: sakit, dikirim Ibu Sari.</div>
+</div>
+
+<div style="background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); color: #ffffff; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+  <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #F29A74">WALI TERHUBUNG</span>
+  <div style="display: flex; align-items: center; gap: 12px">
+    <img src="img/av-sari.jpg" alt="Ibu Sari" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover">
+    <div style="flex: 1"><div style="font-size: 16px; font-weight: 600">Sari Pratama</div><div style="font-size: 12px; color: #BDB7B0">Ibu · nomor HP disembunyikan OBL</div></div>
+    <button class="btn" onClick="{{ chat }}" style="background: #C94417; color: #ffffff; height: 40px; padding: 0 16px; font-size: 12px">{{ chatLabel }}</button>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px">
+    <sc-for list="{{ consents }}" as="c" hint-placeholder-count="3">
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #CFC8C0">{{ c.k }}</span><span style="font-weight: 600; color: {{ c.color }}">{{ c.v }}</span></div>
+    </sc-for>
+  </div>
+</div>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Coach-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Coach-Training.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Training</a>
+<a class="tab" href="Coach-Game.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/></svg>Game</a>
+<a class="tab on" href="Coach-Asesmen.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Asesmen</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { chat: false }; }
+  renderVals() {
+    const consent = [['Trial OBL U15 Jakarta', 'Disetujui'], ['Klinik shooting 23 Des', 'Menunggu'], ['Foto di media klub', 'Disetujui']];
+    return {
+      stats: [{ k: 'PTS', v: '12.4' }, { k: 'AST', v: '5.3' }, { k: 'REB', v: '4.1' }, { k: 'FG', v: '38%' }],
+      attend: Array.from({ length: 12 }, (_, i) => ({ bg: i === 8 ? 'rgba(17,17,17,0.15)' : '#C94417' })),
+      consents: consent.map(([k, v]) => ({ k, v, color: v === 'Disetujui' ? '#8FD3A6' : '#F29A74' })),
+      chatLabel: this.state.chat ? 'Chat dibuka' : 'Chat wali',
+      chat: () => this.setState({ chat: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

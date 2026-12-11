@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Club Owner · Liga & kompetisi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+.num{font-family:'IBM Plex Mono',monospace;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div><span class="lbl">Kompetisi klub</span><h1 style="margin: 2px 0 0; font-size: 32px; font-weight: 700; line-height: 1; text-transform: uppercase">Liga</h1></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.85)">
+  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+    <button onClick="{{ t.pick }}" style="height: 38px; border: 0; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
+  </sc-for>
+</div>
+
+<sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
+  <div class="card" style="padding: 8px 16px">
+    <div style="display: grid; grid-template-columns: 24px 1fr 44px 44px; gap: 8px; padding: 8px 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #57524D"><span>#</span><span>KLUB · U15 JAKARTA</span><span style="text-align: right">M–K</span><span style="text-align: right">POIN</span></div>
+    <sc-for list="{{ table }}" as="r" hint-placeholder-count="6">
+      <div style="display: grid; grid-template-columns: 24px 1fr 44px 44px; gap: 8px; align-items: center; height: 42px; border-top: 1px solid rgba(17,17,17,0.08); font-size: 14px; font-weight: {{ r.weight }}; color: {{ r.color }}">
+        <span class="num">{{ r.pos }}</span><span>{{ r.club }}</span><span class="num" style="text-align: right">{{ r.wl }}</span><span class="num" style="text-align: right">{{ r.pts }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div class="mut" style="font-size: 12px">4 klub teratas lolos ke babak final Maret 2027.</div>
+</sc-if>
+
+<sc-if value="{{ showGames }}" hint-placeholder-val="{{ false }}">
+  <sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
+    <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="width: 44px; text-align: center"><div class="mut" style="font-size: 11px; font-weight: 600">{{ g.day }}</div><div class="num" style="font-size: 18px; font-weight: 600">{{ g.date }}</div></div>
+      <div style="flex: 1"><div style="font-size: 15px; font-weight: 600">{{ g.vs }}</div><div class="mut" style="font-size: 12px">{{ g.meta }}</div></div>
+      <span class="pill num" style="background: {{ g.bg }}; color: {{ g.fg }}">{{ g.result }}</span>
+    </div>
+  </sc-for>
+</sc-if>
+
+<sc-if value="{{ showOpen }}" hint-placeholder-val="{{ false }}">
+  <sc-for list="{{ open }}" as="o" hint-placeholder-count="2">
+    <div class="card" style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">{{ o.code }}</span>
+      <div style="font-size: 17px; font-weight: 700">{{ o.title }}</div>
+      <div class="mut" style="font-size: 13px">{{ o.meta }}</div>
+      <sc-if value="{{ o.canJoin }}" hint-placeholder-val="{{ true }}">
+        <button class="btn" onClick="{{ o.join }}" style="background: #C94417; color: #ffffff; padding: 0 6px 0 18px; height: 44px; font-size: 13px">Daftarkan tim<span class="arr" style="background: #ffffff; color: #C94417; width: 32px; height: 32px">↗</span></button>
+      </sc-if>
+      <sc-if value="{{ o.joined }}" hint-placeholder-val="{{ false }}">
+        <span class="pill" style="background: #E3F1E7; color: #1E6B3A; align-self: flex-start">Terdaftar · menunggu verifikasi OBL</span>
+      </sc-if>
+    </div>
+  </sc-for>
+</sc-if>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Club-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Club-Skuad.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5"/></svg>Skuad</a>
+<a class="tab" href="Club-Coach.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><path d="M12 10l9-5v4l-6 3M9 14h.01"/></svg>Coach</a>
+<a class="tab on" href="Club-Liga.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Liga</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'Klasemen', joined: {} }; }
+  renderVals() {
+    const tab = this.state.tab, joined = this.state.joined;
+    const table = [
+      ['Satria Selatan', '4–0', 8], ['Garuda Muda BC', '3–1', 6], ['Elang Timur', '2–2', 4],
+      ['Rajawali Utara', '2–2', 4], ['Banteng Barat', '1–3', 2], ['Merpati Pusat', '0–4', 0]
+    ];
+    const games = [
+      { day: 'SAB', date: '19', vs: 'vs Elang Timur', meta: '16.00 · GOR Cempaka Putih · kandang', result: 'Laga 5', bg: '#111111', fg: '#ffffff' },
+      { day: 'MIN', date: '27', vs: 'vs Satria Selatan', meta: '10.00 · GOR Bulungan · tandang', result: 'Laga 6', bg: 'rgba(17,17,17,0.06)', fg: '#111111' },
+      { day: 'SAB', date: '12', vs: 'vs Rajawali Utara', meta: 'Laga 4 · MVP: Raka Pratama', result: 'M 68–61', bg: '#E3F1E7', fg: '#1E6B3A' },
+      { day: 'MIN', date: '06', vs: 'vs Satria Selatan', meta: 'Laga 3', result: 'K 55–63', bg: '#FBE3D8', fg: '#8E2F0C' }
+    ];
+    const open = [
+      { id: 'u16b', code: 'OBL-U15-JKT · musim 2', title: 'U15 Putra Jakarta, musim kedua', meta: 'Apr–Jun 2027 · pendaftaran tim s.d. 15 Mar · roster maks. 15' },
+      { id: 'u12', code: 'OBL-U12-JKT', title: 'U12 Campuran Jakarta', meta: 'Feb–Apr 2027 · cocok untuk tim U12 Coach Rina' }
+    ];
+    return {
+      tabs: ['Klasemen', 'Jadwal', 'Pendaftaran'].map((label) => ({ label, bg: label === tab ? '#111111' : 'transparent', fg: label === tab ? '#ffffff' : '#111111', pick: () => this.setState({ tab: label }) })),
+      showTable: tab === 'Klasemen', showGames: tab === 'Jadwal', showOpen: tab === 'Pendaftaran',
+      table: table.map(([club, wl, pts], i) => ({ pos: i + 1, club, wl, pts, weight: club.startsWith('Garuda') ? 700 : 500, color: club.startsWith('Garuda') ? '#A3350F' : '#111111' })),
+      games,
+      open: open.map((o) => ({ ...o, joined: !!joined[o.id], canJoin: !joined[o.id], join: () => this.setState({ joined: { ...joined, [o.id]: true } }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

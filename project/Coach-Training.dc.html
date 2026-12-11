@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Coach · Jadwal training</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+.num{font-family:'IBM Plex Mono',monospace;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+  <div><span class="lbl">Garuda Muda · U15</span><h1 style="margin: 2px 0 0; font-size: 32px; font-weight: 700; line-height: 1; text-transform: uppercase">Training</h1></div>
+  <a href="Coach-Absensi.dc.html" class="pill" style="background: #111111; color: #ffffff">Absensi ↗</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+  <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+    <button onClick="{{ d.pick }}" style="height: 60px; border-radius: 16px; border: 1px solid {{ d.border }}; background: {{ d.bg }}; color: {{ d.fg }}; font-family: inherit; cursor: pointer"><div style="font-size: 11px; font-weight: 600">{{ d.day }}</div><div class="num" style="font-size: 18px; font-weight: 600">{{ d.date }}</div></button>
+  </sc-for>
+</div>
+
+<div class="card" style="display: flex; flex-direction: column; gap: 10px">
+  <img src="img/gym.jpg" alt="GOR tempat latihan" style="width: 100%; height: 96px; object-fit: cover; border-radius: 14px">
+  <div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl">{{ s.time }}</span><span class="pill" style="background: rgba(17,17,17,0.06); color: #111111">{{ s.level }}</span></div>
+  <div style="font-size: 19px; font-weight: 700; text-transform: uppercase">{{ s.title }}</div>
+  <div class="mut" style="font-size: 13px">{{ s.place }} · {{ s.count }}</div>
+  <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(17,17,17,0.08); padding-top: 10px">
+    <sc-for list="{{ drills }}" as="x" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span class="num mut" style="width: 44px; font-size: 12px">{{ x.min }}</span><span style="flex: 1">{{ x.name }}</span></div>
+    </sc-for>
+  </div>
+</div>
+
+<div style="background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); color: #ffffff; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+  <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #F29A74">TAWARKAN SESI TAMBAHAN</span>
+  <div style="font-size: 16px; font-weight: 600">Klinik shooting · Rab 23 Des, 16.00</div>
+  <div style="font-size: 13px; color: #CFC8C0">6 pemain dengan 3PT di bawah 30%. Pemain U18 butuh izin wali sebelum ikut.</div>
+  <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+    <button class="btn" onClick="{{ send }}" style="background: #C94417; color: #ffffff; height: 44px; font-size: 13px">Kirim permintaan izin<span class="arr" style="background: #ffffff; color: #C94417">↗</span></button>
+  </sc-if>
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; gap: 6px">
+      <span class="pill" style="background: #E3F1E7; color: #1E6B3A">3 wali setuju</span>
+      <span class="pill" style="background: rgba(255,255,255,0.12); color: #ffffff">3 menunggu</span>
+    </div>
+  </sc-if>
+</div>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Coach-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab on" href="Coach-Training.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Training</a>
+<a class="tab" href="Coach-Game.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/></svg>Game</a>
+<a class="tab" href="Coach-Asesmen.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Asesmen</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { day: 2, sent: false }; }
+  renderVals() {
+    const sessions = [
+      { day: 'SEN', date: '14', time: 'Sen · 16.00–17.30', title: 'Ball handling dasar', level: 'Foundation', place: 'GOR Cempaka Putih', count: '12/16 pemain', drills: [['15′', 'Pemanasan dinamis'], ['25′', 'Dribble dua bola'], ['30′', 'Pick and roll 2v2'], ['20′', 'Scrimmage']] },
+      { day: 'RAB', date: '16', time: 'Rab · 16.00–17.30', title: 'Defense & fisik', level: 'Development', place: 'GOR Cempaka Putih', count: '14/16 pemain', drills: [['15′', 'Agility ladder'], ['25′', 'Closeout & slide'], ['30′', 'Help defense 4v4'], ['20′', 'Conditioning']] },
+      { day: 'SAB', date: '19', time: 'Sab · 08.00–09.30', title: 'Shooting form & footwork', level: 'Development', place: 'GOR Cempaka Putih', count: '8/16 pemain', drills: [['15′', 'Form shooting dekat ring'], ['25′', 'Catch and shoot sudut'], ['30′', 'Footwork pivot & step-back'], ['20′', 'Lomba tembak 3 poin']] },
+      { day: 'SEN', date: '21', time: 'Sen · 16.00–17.30', title: 'Review laga vs Elang Timur', level: 'Semua', place: 'Ruang video klub', count: '16/16 pemain', drills: [['20′', 'Video kuarter 4'], ['40′', 'Set play baru'], ['30′', 'Scrimmage 5v5']] },
+      { day: 'RAB', date: '23', time: 'Rab · 16.00–17.30', title: 'Transisi cepat', level: 'Performance', place: 'GOR Bulungan', count: '10/16 pemain', drills: [['15′', 'Outlet pass'], ['35′', '3v2 fast break'], ['40′', 'Scrimmage 5v5']] }
+    ];
+    const i = this.state.day, cur = sessions[i];
+    return {
+      days: sessions.map((x, k) => ({ day: x.day, date: x.date, bg: k === i ? '#111111' : 'rgba(255,255,255,0.66)', fg: k === i ? '#ffffff' : '#111111', border: k === i ? '#111111' : 'rgba(255,255,255,0.85)', pick: () => this.setState({ day: k }) })),
+      s: cur, drills: cur.drills.map(([min, name]) => ({ min, name })),
+      sent: this.state.sent, notSent: !this.state.sent,
+      send: () => this.setState({ sent: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

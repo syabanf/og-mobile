@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Coach · Absensi sesi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="position: relative; padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+  <a href="Coach-Home.dc.html" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.6); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <div style="flex: 1"><span class="lbl">Ball Handling · Sesi 3/4</span><h1 style="margin: 0; font-size: 26px; font-weight: 700; text-transform: uppercase; line-height: 1">Absensi</h1></div>
+  <div style="text-align: right"><div style="font-size: 26px; font-weight: 700; line-height: 1">{{ present }}<span class="mut" style="font-size: 16px">/10</span></div><div class="mut" style="font-size: 11px; font-weight: 600">HADIR</div></div>
+</div>
+<div class="mut" style="font-size: 13px">Ketuk status untuk ganti: Hadir, Izin, Absen. Wali menerima notifikasi setelah disimpan.</div>
+<div class="card" style="padding: 2px 14px">
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+    <div style="display: flex; align-items: center; gap: 10px; height: 46px; border-bottom: 1px solid rgba(17,17,17,0.06)">
+      <span style="width: 30px; height: 30px; border-radius: 50%; background: rgba(17,17,17,0.06); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ r.ini }}</span>
+      <span style="flex: 1; font-size: 15px; font-weight: 600">{{ r.name }}</span>
+      <button onClick="{{ r.cycle }}" style="width: 76px; height: 32px; border-radius: 999px; border: 0; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.status }}</button>
+    </div>
+  </sc-for>
+</div>
+<button class="btn" onClick="{{ save }}" style="background: {{ saveBg }}; color: #ffffff">{{ saveLabel }}<span class="arr" style="background: rgba(255,255,255,0.6); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span></button>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Coach-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab on" href="Coach-Training.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Training</a>
+<a class="tab" href="Coach-Game.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/></svg>Game</a>
+<a class="tab" href="Coach-Asesmen.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Asesmen</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { st: ['Hadir', 'Hadir', 'Izin', 'Hadir', 'Hadir', 'Absen', 'Hadir', 'Hadir', 'Hadir', 'Hadir'], saved: false };
+  }
+  renderVals() {
+    const names = ['Raka Pratama', 'Bima Santoso', 'Kevin Halim', 'Dewi Lestari', 'Fajar Nugroho', 'Gilang Ramadhan', 'Yoga Saputra', 'Nabila Putri', 'Rafi Akbar', 'Tegar Wibowo'];
+    const order = ['Hadir', 'Izin', 'Absen'];
+    const look = { Hadir: ['#111111', '#ffffff'], Izin: ['#FBE3D8', '#8E2F0C'], Absen: ['#F4F2EF', '#57524D'] };
+    const st = this.state.st;
+    return {
+      present: st.filter((s) => s === 'Hadir').length,
+      rows: names.map((name, i) => ({
+        name, ini: name.split(' ').map((w) => w[0]).join(''), status: st[i], bg: look[st[i]][0], fg: look[st[i]][1],
+        cycle: () => this.setState({ saved: false, st: st.map((s, j) => (j === i ? order[(order.indexOf(s) + 1) % 3] : s)) })
+      })),
+      save: () => this.setState({ saved: true }),
+      saveBg: this.state.saved ? '#1E6B3A' : '#C94417',
+      saveLabel: this.state.saved ? 'Tersimpan 16.05' : 'Simpan absensi'
+    };
+  }
+}
+</script>
+</body>
+</html>

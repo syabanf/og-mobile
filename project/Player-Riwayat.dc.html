@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Player · Riwayat laga & training</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+.num{font-family:'IBM Plex Mono',monospace;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+  <a href="Player-Statistik.dc.html" aria-label="Kembali" class="chip" style="width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center">←</a>
+  <div><span class="lbl">Musim perdana</span><h1 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1; text-transform: uppercase">Riwayat</h1></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.85)">
+  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+    <button onClick="{{ t.pick }}" style="height: 38px; border: 0; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
+  </sc-for>
+</div>
+
+<div style="background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); color: #ffffff; border-radius: 22px; padding: 14px 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+  <sc-for list="{{ sum }}" as="m" hint-placeholder-count="3"><div><div class="num" style="font-size: 22px; font-weight: 600">{{ m.v }}</div><div style="font-size: 12px; color: #BDB7B0">{{ m.k }}</div></div></sc-for>
+</div>
+
+<sc-if value="{{ showGames }}" hint-placeholder-val="{{ true }}">
+  <sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
+    <div class="card" style="padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+      <span class="num" style="width: 30px; height: 30px; border-radius: 9px; background: {{ g.bg }}; color: {{ g.fg }}; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{ g.wl }}</span>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600">{{ g.vs }}</div><div class="mut" style="font-size: 12px">{{ g.meta }}</div></div>
+      <div style="text-align: right"><div class="num" style="font-size: 14px; font-weight: 600">{{ g.score }}</div><div class="num mut" style="font-size: 11px">{{ g.line }}</div></div>
+    </div>
+  </sc-for>
+</sc-if>
+
+<sc-if value="{{ showTrain }}" hint-placeholder-val="{{ false }}">
+  <sc-for list="{{ train }}" as="x" hint-placeholder-count="4">
+    <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 600">{{ x.title }}</span><span class="pill" style="background: {{ x.bg }}; color: {{ x.fg }}">{{ x.status }}</span></div>
+      <div class="mut" style="font-size: 12px">{{ x.meta }}</div>
+      <div style="font-size: 12.5px; line-height: 1.35">{{ x.note }}</div>
+    </div>
+  </sc-for>
+</sc-if>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Player-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Player-Passport.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a4 4 0 0 1 7 0M15 10h3M15 14h3"/></svg>Paspor</a>
+<a class="tab" href="Player-Kompetisi.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Kompetisi</a>
+<a class="tab on" href="Player-Statistik.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</a>
+<a class="tab" href="Player-Wallet.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Wallet</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'Laga' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const games = [
+      ['M', 'vs Rajawali Utara', 'Laga 4 · 12 Des · MVP', '68–61', '16 PTS · 7 AST'],
+      ['K', 'vs Satria Selatan', 'Laga 3 · 06 Des', '55–63', '9 PTS · 5 AST'],
+      ['M', 'vs Banteng Barat', 'Laga 2 · 29 Nov', '72–58', '14 PTS · 6 AST'],
+      ['M', 'vs Merpati Pusat', 'Laga 1 · 22 Nov', '64–50', '10 PTS · 4 AST']
+    ];
+    const train = [
+      ['Shooting form & footwork', 'Sab 12 Des · Coach Dimas', 'Hadir', '3PT latihan 11/25. Siku kanan sudah lurus.'],
+      ['Defense & fisik', 'Rab 09 Des · Coach Rina', 'Hadir', 'Slide kaki lebih cepat dari minggu lalu.'],
+      ['Ball handling dasar', 'Sen 07 Des · Coach Dimas', 'Izin', 'Izin sakit, dikirim Ibu Sari.'],
+      ['Shooting form & footwork', 'Sab 05 Des · Coach Dimas', 'Hadir', 'Fokus follow-through, ulang di rumah 50 tembakan.']
+    ];
+    const isGame = tab === 'Laga';
+    return {
+      tabs: ['Laga', 'Training'].map((label) => ({ label, bg: label === tab ? '#111111' : 'transparent', fg: label === tab ? '#ffffff' : '#111111', pick: () => this.setState({ tab: label }) })),
+      showGames: isGame, showTrain: !isGame,
+      sum: isGame ? [{ k: 'menang', v: '3' }, { k: 'kalah', v: '1' }, { k: 'poin total', v: '49' }] : [{ k: 'sesi hadir', v: '11' }, { k: 'izin', v: '1' }, { k: 'jam latihan', v: '16,5' }],
+      games: games.map(([wl, vs, meta, score, line]) => ({ wl, vs, meta, score, line, bg: wl === 'M' ? '#E3F1E7' : '#FBE3D8', fg: wl === 'M' ? '#1E6B3A' : '#8E2F0C' })),
+      train: train.map(([title, meta, status, note]) => ({ title, meta, status, note, bg: status === 'Hadir' ? '#E3F1E7' : 'rgba(17,17,17,0.06)', fg: status === 'Hadir' ? '#1E6B3A' : '#57524D' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

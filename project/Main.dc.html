@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>OurGames · Masuk sebagai</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.role{display:flex;align-items:center;gap:12px;height:60px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(255,255,255,.1)}
+@keyframes knob{0%,100%{box-shadow:0 0 0 0 rgba(229,88,43,.55),0 0 22px rgba(229,88,43,.6)}50%{box-shadow:0 0 0 10px rgba(229,88,43,0),0 0 30px rgba(229,88,43,.8)}}
+@media (prefers-reduced-motion: reduce){.knob{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0D0C; font-family: Barlow, system-ui, sans-serif; color: #ffffff">
+  <svg width="390" height="420" viewBox="0 0 390 420" aria-hidden="true" style="position: absolute; top: 40px; left: 0">
+    <path d="M250 20L300 20L170 300L140 300Z" fill="#E5582B" opacity="0.85"/>
+    <path d="M318 60L344 60L236 320L214 320Z" fill="#E5582B" opacity="0.55"/>
+    <path d="M96 120L116 120L60 260L44 260Z" fill="#E5582B" opacity="0.4"/>
+  </svg>
+  <div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; left: 45px; top: 110px; border-radius: 50%; background: #E5582B; opacity: 0.35; filter: blur(70px)"></div>
+
+  <div style="position: relative; padding: 56px 20px 0; display: flex; flex-direction: column; height: 100%; box-sizing: border-box">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <div style="width: 30px; height: 30px; border-radius: 8px; background: #E5582B; color: #111111; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">OG</div>
+        <span style="font-weight: 700; font-size: 17px; letter-spacing: 0.04em">OURGAMES</span>
+      </div>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: #A8A19A">MUSIM PERDANA</span>
+    </div>
+
+    <div style="height: 272px; display: flex; justify-content: center; margin-top: 4px">
+      <canvas ref="{{ ballRef }}" role="img" aria-label="Bola basket 3D berputar dan memantul" style="width: 236px; height: 272px"></canvas>
+    </div>
+
+    <h1 style="margin: 0; text-align: center; font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: 0.01em">OUR BASKETBALL<br><span style="color: #E5582B">LEAGUE</span></h1>
+    <p style="margin: 10px auto 0; max-width: 300px; text-align: center; font-size: 14px; line-height: 1.45; color: #CFC8C0">Basket dulu. Satu akun OG untuk pemain, wali, coach, klub dan mitra.</p>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 10px">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: #F29A74">MASUK SEBAGAI</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #A8A19A">5 PERAN</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a class="role" href="Player-Home.dc.html" style="grid-column: span 2; background: linear-gradient(120deg, rgba(229,88,43,0.95), rgba(160,50,14,0.95)); border-color: rgba(255,255,255,0.25)">
+        <span class="ic" style="background: rgba(255,255,255,0.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/></svg></span>
+        <span style="flex: 1"><b style="display: block; font-size: 15px">Player</b><span style="font-size: 12px">Daftar liga, statistik, badge, XP</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="role" href="Guardian-Home.dc.html"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b style="font-size: 14px; line-height: 1.1">Guardian / Wali</b></a>
+      <a class="role" href="Coach-Home.dc.html"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span><b style="font-size: 14px">Coach</b></a>
+      <a class="role" href="Club-Home.dc.html"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5"/></svg></span><b style="font-size: 14px">Club Owner</b></a>
+      <a class="role" href="Tenant-Home.dc.html"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/></svg></span><b style="font-size: 14px">Tenant</b></a>
+    </div>
+
+    <a href="Player-Kompetisi.dc.html" style="margin-top: auto; margin-bottom: 28px; height: 60px; border-radius: 30px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; padding: 0 18px 0 6px; gap: 14px">
+      <span class="knob" style="width: 48px; height: 48px; border-radius: 50%; background: #E5582B; display: flex; align-items: center; justify-content: center; animation: knob 2s ease-in-out infinite"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>
+      <span style="flex: 1; font-size: 13px; font-weight: 600; letter-spacing: 0.1em">DAFTAR OBL</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #F29A74">Rp0</span>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.ballRef = (el) => { this.canvas = el; };
+    // Pebble texture: fixed points on the unit sphere.
+    this.pebbles = [];
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 520; i++) {
+      const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
+      this.pebbles.push([r * Math.cos(a), u, r * Math.sin(a)]);
+    }
+    // Seams: equator, one meridian, two curved side seams.
+    const N = 120, ring = (f) => Array.from({ length: N + 1 }, (_, i) => f((i / N) * Math.PI * 2));
+    const k = 0.62, rr = Math.sqrt(1 - k * k);
+    this.seams = [
+      ring((t) => [Math.cos(t), 0, Math.sin(t)]),
+      ring((t) => [0, Math.cos(t), Math.sin(t)]),
+      ring((t) => [k + 0.12 * Math.cos(2 * t), rr * Math.cos(t), rr * Math.sin(t)]),
+      ring((t) => [-k - 0.12 * Math.cos(2 * t), rr * Math.cos(t), rr * Math.sin(t)])
+    ].map((s) => s.map(([x, y, z]) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; }));
+  }
+
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = performance.now();
+    const loop = (now) => {
+      this.draw((now - start) / 1000);
+      if (!reduce) this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+
+  draw(t) {
+    const c = this.canvas;
+    if (!c) return;
+    const dpr = window.devicePixelRatio || 1, W = 260, H = 300;
+    const cw = Math.round((c.clientWidth || W) * dpr);
+    if (c.width !== cw) { c.width = cw; c.height = Math.round(cw * H / W); }
+    const g = c.getContext('2d');
+    const k = c.clientWidth ? c.clientWidth / W : 1;
+    g.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
+    g.clearRect(0, 0, W, H);
+
+    const bounce = Math.abs(Math.sin(t * 2.4));
+    const R = 108, cx = 130, cy = 128 + (1 - bounce) * 26;
+    const squash = bounce < 0.12 ? 1 - (0.12 - bounce) * 0.5 : 1;
+
+    // Floor shadow shrinks as the ball rises.
+    const sh = 0.55 + (1 - bounce) * 0.45;
+    const sg = g.createRadialGradient(cx, 276, 0, cx, 276, 90 * sh);
+    sg.addColorStop(0, 'rgba(0,0,0,0.7)');
+    sg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = sg;
+    g.beginPath(); g.ellipse(cx, 276, 90 * sh, 14 * sh, 0, 0, Math.PI * 2); g.fill();
+
+    g.save();
+    g.translate(cx, cy + R * (1 - squash));
+    g.scale(1 + (1 - squash) * 0.6, squash);
+
+    // Body with light from the upper left.
+    const bg = g.createRadialGradient(-R * 0.38, -R * 0.42, R * 0.08, 0, 0, R);
+    bg.addColorStop(0, '#FF9A63');
+    bg.addColorStop(0.45, '#E5582B');
+    bg.addColorStop(0.85, '#A63A12');
+    bg.addColorStop(1, '#5A1D08');
+    g.fillStyle = bg;
+    g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.fill();
+
+    // Rotation: spin around a tilted axis.
+    const a = t * 1.1, tilt = -0.42;
+    const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
+    const rot = ([x, y, z]) => {
+      const x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
+      return [x1, y * ct - z1 * st, y * st + z1 * ct];
+    };
+
+    for (const p of this.pebbles) {
+      const [x, y, z] = rot(p);
+      if (z <= 0.05) continue;
+      g.fillStyle = 'rgba(70,20,4,' + (0.22 * z).toFixed(3) + ')';
+      g.beginPath(); g.arc(x * R, y * R, 1.1 * z + 0.3, 0, Math.PI * 2); g.fill();
+    }
+
+    g.lineCap = 'round';
+    g.strokeStyle = '#1A0E08';
+    for (const seam of this.seams) {
+      let prev = null;
+      for (const p of seam) {
+        const q = rot(p);
+        if (prev && prev[2] > 0 && q[2] > 0) {
+          g.lineWidth = 2 + 3.2 * Math.min(prev[2], q[2]);
+          g.beginPath(); g.moveTo(prev[0] * R, prev[1] * R); g.lineTo(q[0] * R, q[1] * R); g.stroke();
+        }
+        prev = q;
+      }
+    }
+
+    // Specular highlight and rim shading on top of the seams.
+    const hl = g.createRadialGradient(-R * 0.42, -R * 0.48, 0, -R * 0.42, -R * 0.48, R * 0.6);
+    hl.addColorStop(0, 'rgba(255,235,220,0.45)');
+    hl.addColorStop(1, 'rgba(255,235,220,0)');
+    g.fillStyle = hl;
+    g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.fill();
+    const rim = g.createRadialGradient(0, 0, R * 0.7, 0, 0, R);
+    rim.addColorStop(0, 'rgba(40,10,0,0)');
+    rim.addColorStop(1, 'rgba(40,10,0,0.45)');
+    g.fillStyle = rim;
+    g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  renderVals() { return { ballRef: this.ballRef }; }
+}
+</script>
+</body>
+</html>

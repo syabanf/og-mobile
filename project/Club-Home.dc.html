@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Club Owner · Beranda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="position: relative; padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+  <div style="width: 48px; height: 48px; border-radius: 14px; background: #111111; color: #E5582B; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center">GM</div>
+  <div style="flex: 1">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.1">Garuda Muda BC</h1>
+    <div class="mut" style="font-size: 13px; font-weight: 600">Club Owner · Andi Wijaya</div>
+  </div>
+  <button aria-label="Notifikasi" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.6); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #C94417"></span></button>
+</div>
+
+<div style="background: linear-gradient(135deg, rgba(201,68,23,0.94), rgba(160,50,14,0.94)); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.28); box-shadow: 0 14px 34px rgba(201,68,23,0.30), inset 0 1px 0 rgba(255,255,255,0.30); color: #ffffff; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+  <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">OBL U16 Putra Jakarta · Musim perdana</span>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <div><div style="font-size: 34px; font-weight: 700; line-height: 1">#2</div><div style="font-size: 12px">dari 8 klub</div></div>
+    <div><div style="font-size: 34px; font-weight: 700; line-height: 1">3–1</div><div style="font-size: 12px">menang–kalah</div></div>
+    <div><div style="font-size: 34px; font-weight: 700; line-height: 1">12</div><div style="font-size: 12px">pemain skuad</div></div>
+  </div>
+</div>
+
+<span class="lbl" style="margin-top: 2px">Perlu tindakan</span>
+<a href="Club-Skuad.dc.html" class="card" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">
+  <span style="width: 40px; height: 40px; border-radius: 12px; background: #FBE3D8; color: #8E2F0C; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+  <span style="flex: 1"><b style="display: block; font-size: 15px">Roster dikunci 15 Des</b><span class="mut" style="font-size: 13px">2 pemain belum lolos cek skill</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#57524D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+<a href="Club-Transfer.dc.html" class="card" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">
+  <span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(17,17,17,0.06); display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></span>
+  <span style="flex: 1"><b style="display: block; font-size: 15px">2 permintaan transfer</b><span class="mut" style="font-size: 13px">1 masuk, 1 keluar · tenggat 18 Des</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#57524D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+
+<span class="lbl" style="margin-top: 2px">Laga berikutnya</span>
+<div class="card" style="padding: 4px 16px">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(17,17,17,0.08)">
+    <div style="width: 46px; text-align: center"><div class="mut" style="font-size: 11px; font-weight: 600">SAB</div><div style="font-size: 20px; font-weight: 700">19</div></div>
+    <div style="flex: 1"><div style="font-size: 15px; font-weight: 600">vs Elang Timur</div><div class="mut" style="font-size: 12px">16.00 · GOR Cempaka Putih · kandang</div></div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0">
+    <div style="width: 46px; text-align: center"><div class="mut" style="font-size: 11px; font-weight: 600">MIN</div><div style="font-size: 20px; font-weight: 700">27</div></div>
+    <div style="flex: 1"><div style="font-size: 15px; font-weight: 600">vs Satria Selatan</div><div class="mut" style="font-size: 12px">10.00 · GOR Bulungan · tandang</div></div>
+  </div>
+</div>
+<div style="background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); color: #ffffff; border-radius: 20px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center">
+  <span><b style="display: block; font-size: 15px">Voting MVP laga 4 dibuka</b><span style="font-size: 12px; color: #BDB7B0">31 suara masuk · tutup besok 20.00</span></span>
+  <span class="pill" style="background: #C94417; color: #ffffff">Lihat</span>
+</div>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab on" href="Club-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Club-Skuad.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5"/></svg>Skuad</a>
+<a class="tab" href="Club-Coach.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><path d="M12 10l9-5v4l-6 3M9 14h.01"/></svg>Coach</a>
+<a class="tab" href="Club-Liga.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Liga</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

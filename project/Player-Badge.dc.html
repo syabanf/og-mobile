@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Player · Badge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #141210; font-family: Barlow, system-ui, sans-serif; color: #ffffff">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="position: relative; padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+  <a href="Player-Statistik.dc.html" aria-label="Kembali ke statistik" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.08); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; color: #ffffff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <div style="flex: 1"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F29A74">Koleksi Raka</span><h1 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1; text-transform: uppercase">Badge</h1></div>
+  <div style="text-align: right"><div style="font-size: 26px; font-weight: 700; line-height: 1">9<span style="font-size: 16px; color: #A8A19A">/34</span></div><div style="font-size: 11px; font-weight: 600; color: #A8A19A">TERBUKA</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+  <div style="border-radius: 16px; padding: 10px 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px)"><div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #E3B341"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E3B341"></span>Emas</div><div style="font-size: 24px; font-weight: 700">2</div></div>
+  <div style="border-radius: 16px; padding: 10px 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px)"><div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #C9D1D9"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9D1D9"></span>Perak</div><div style="font-size: 24px; font-weight: 700">3</div></div>
+  <div style="border-radius: 16px; padding: 10px 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px)"><div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #D99A6C"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D99A6C"></span>Perunggu</div><div style="font-size: 24px; font-weight: 700">4</div></div>
+</div>
+
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none">
+  <sc-for list="{{ chips }}" as="c" hint-placeholder-count="7">
+    <button onClick="{{ c.pick }}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; background: {{ c.bg }}; color: #ffffff; border: 1px solid {{ c.border }}">{{ c.label }}</button>
+  </sc-for>
+</div>
+
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F29A74">{{ g.label }}</span><span style="flex: 1; height: 1px; background: rgba(255,255,255,0.14)"></span><span style="font-size: 12px; font-weight: 600; color: #A8A19A">{{ g.count }}</span></div>
+    <sc-for list="{{ g.items }}" as="b" hint-placeholder-count="3">
+      <div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); opacity: {{ b.opacity }}">
+        <svg width="52" height="58" viewBox="0 0 52 58" role="img" aria-label="{{ b.aria }}" style="flex: none; color: {{ b.tc }}">
+          <path d="M26 2L49 11v20c0 13-10 22-23 25C13 53 3 44 3 31V11z" fill="#1E1B18" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M26 8L43 15v15c0 9.5-7 16.5-17 19-10-2.5-17-9.5-17-19V15z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+          <g transform="translate(14 15)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <sc-if value="{{ b.isRing }}" hint-placeholder-val="{{ true }}"><path d="M3 6h18M6 6l2 10h8l2-10M9 16l-1 6M15 16l1 6M12 16v6"/></sc-if>
+            <sc-if value="{{ b.isShot }}" hint-placeholder-val="{{ false }}"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></sc-if>
+            <sc-if value="{{ b.isPass }}" hint-placeholder-val="{{ false }}"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></sc-if>
+            <sc-if value="{{ b.isDef }}" hint-placeholder-val="{{ false }}"><path d="M7 12V5a1.5 1.5 0 0 1 3 0v6M10 11V3.5a1.5 1.5 0 0 1 3 0V11M13 11V4.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v5a8 8 0 0 1-8 8 7 7 0 0 1-6-3.5L3 14a1.5 1.5 0 0 1 2.5-1.5L7 14"/></sc-if>
+            <sc-if value="{{ b.isReb }}" hint-placeholder-val="{{ false }}"><circle cx="12" cy="6" r="4"/><path d="M12 10v12M7 17l5 5 5-5"/></sc-if>
+            <sc-if value="{{ b.isTrain }}" hint-placeholder-val="{{ false }}"><path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8z"/></sc-if>
+          </g>
+        </svg>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em">{{ b.name }}</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{ b.tc }}">{{ b.tierName }}</span></div>
+          <div style="font-size: 12.5px; line-height: 1.3; color: #CFC8C0">{{ b.desc }}</div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px">
+            <div style="display: flex; gap: 3px"><span style="width: 14px; height: 4px; border-radius: 2px; background: {{ b.p1 }}"></span><span style="width: 14px; height: 4px; border-radius: 2px; background: {{ b.p2 }}"></span><span style="width: 14px; height: 4px; border-radius: 2px; background: {{ b.p3 }}"></span></div>
+            <span style="font-size: 11.5px; font-weight: 600; color: #A8A19A">{{ b.progress }}</span>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</sc-for>
+<div style="border-radius: 18px; padding: 14px; border: 1px dashed rgba(255,255,255,0.25); text-align: center; font-size: 13px; color: #A8A19A">16 badge rahasia lagi. Terbuka dari aksi di lapangan dan di kelas.</div>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Player-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Player-Passport.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a4 4 0 0 1 7 0M15 10h3M15 14h3"/></svg>Paspor</a>
+<a class="tab" href="Player-Kompetisi.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Kompetisi</a>
+<a class="tab on" href="Player-Statistik.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</a>
+<a class="tab" href="Player-Wallet.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Wallet</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'semua' }; }
+  renderVals() {
+    const CATS = [
+      ['ring', 'Dekat ring'], ['shot', 'Tembakan'], ['pass', 'Playmaking'],
+      ['def', 'Bertahan'], ['reb', 'Rebound'], ['train', 'Latihan & karakter']
+    ];
+    // [category, name, description, tier 0-3, progress]
+    const B = [
+      ['ring', 'Raja Paint', 'Cetak angka efisien dari dalam area paint.', 2, '21/30 poin paint ke Emas'],
+      ['ring', 'Layup Dua Tangan', 'Selesaikan layup dengan tangan kiri dan kanan.', 1, '6/15 layup kiri ke Perak'],
+      ['ring', 'Tahan Benturan', 'Tetap mencetak angka saat dikontak lawan.', 0, '1/3 and-one'],
+      ['ring', 'Putback Kilat', 'Skor dari rebound ofensif dalam 2 detik.', 0, '2/5 putback'],
+      ['shot', 'Sniper Sudut', 'Akurat dari pojok garis 3 poin.', 0, '3/10 tripoin sudut'],
+      ['shot', 'Darah Dingin', 'Masukkan tembakan di 2 menit akhir laga ketat.', 1, '2/5 ke Perak'],
+      ['shot', 'Free Throw Stabil', 'Jaga lemparan bebas di atas 75% semusim.', 0, '71% dari target 75%'],
+      ['pass', 'Mata Elang', 'Umpan yang membuka tembakan 3 poin.', 3, 'Tingkat tertinggi'],
+      ['pass', 'Playmaker', '5+ assist di 3 laga atau sesi berturut-turut.', 2, '4/5 laga ke Emas'],
+      ['pass', 'Dribel Aman', 'Turnover di bawah 2 per laga.', 1, '1,8 TO · 1,2 ke Perak'],
+      ['def', 'Tangan Cepat', 'Curi bola dari dribel atau umpan lawan.', 3, 'Tingkat tertinggi'],
+      ['def', 'Penjaga Ketat', 'Tahan lawan langsung di bawah 30% FG.', 0, 'Lawan 38% · target 30%'],
+      ['def', 'Penolak', 'Blok tembakan tanpa pelanggaran.', 0, '0/5 blok'],
+      ['reb', 'Pemburu Bola', 'Ambil rebound di luar area paint.', 1, '4,1 REB · 6 ke Perak'],
+      ['reb', 'Kotak Rebound', 'Tahan lawan dengan box out sampai bola jatuh.', 0, '2/10 box out'],
+      ['train', 'Rajin Latih', 'Hadir di kelas OBL berturut-turut.', 2, '5/10 sesi ke Emas'],
+      ['train', 'Pilihan Tim', 'Terpilih MVP lewat voting laga.', 0, '0/1 voting'],
+      ['train', 'Fair Play', 'Satu musim tanpa technical foul.', 0, 'Dihitung akhir musim']
+    ];
+    const TIER = [['Terkunci', '#8A837C'], ['Perunggu', '#D99A6C'], ['Perak', '#C9D1D9'], ['Emas', '#E3B341']];
+    const cat = this.state.cat;
+    const toItem = (b) => {
+      const [c, name, desc, tier, progress] = b;
+      const [tierName, tc] = TIER[tier];
+      const pip = (n) => (tier >= n ? tc : 'rgba(255,255,255,0.15)');
+      return {
+        name, desc, progress, tierName, tc, aria: 'Badge ' + name + ', ' + tierName,
+        opacity: tier ? 1 : 0.62, p1: pip(1), p2: pip(2), p3: pip(3),
+        isRing: c === 'ring', isShot: c === 'shot', isPass: c === 'pass', isDef: c === 'def', isReb: c === 'reb', isTrain: c === 'train'
+      };
+    };
+    const chipList = [['semua', 'Semua']].concat(CATS);
+    return {
+      chips: chipList.map(([key, label]) => ({
+        label, pick: () => this.setState({ cat: key }),
+        bg: key === cat ? '#C94417' : 'rgba(255,255,255,0.08)',
+        border: key === cat ? '#C94417' : 'rgba(255,255,255,0.16)'
+      })),
+      groups: CATS.filter(([key]) => cat === 'semua' || cat === key).map(([key, label]) => {
+        const rows = B.filter((b) => b[0] === key).sort((x, y) => y[3] - x[3]);
+        return { label, count: rows.filter((b) => b[3]).length + '/' + rows.length, items: rows.map(toItem) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

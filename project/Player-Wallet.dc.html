@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Player · Wallet XP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="position: relative; padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div>
+  <span class="lbl">Marketplace XP</span>
+  <h1 style="margin: 2px 0 0; font-size: 34px; font-weight: 700; line-height: 1; text-transform: uppercase">Wallet</h1>
+</div>
+<div style="background: linear-gradient(135deg, rgba(201,68,23,0.94), rgba(160,50,14,0.94)); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.28); box-shadow: 0 14px 34px rgba(201,68,23,0.30), inset 0 1px 0 rgba(255,255,255,0.30); color: #ffffff; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+  <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Saldo XP</span>
+  <div style="font-size: 44px; font-weight: 700; line-height: 1">{{ balance }} <span style="font-size: 20px">XP</span></div>
+  <div style="font-size: 13px; line-height: 1.35">Setiap kelas yang kamu beli mengembalikan 3% nilainya sebagai XP.</div>
+</div>
+<div class="card" style="padding: 6px 16px">
+  <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(17,17,17,0.08); font-size: 14px"><span><b>Kelas Shooting Form</b><span class="mut"> · 05 Des</span></span><b style="color: #1E6B3A">+4.500</b></div>
+  <div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px"><span><b>Voucher minuman</b><span class="mut"> · 07 Des</span></span><b>−6.000</b></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="lbl">Tukar XP</span><span class="mut" style="font-size: 12px">Mitra: Vibe Sportswear, Fueletics</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+  <sc-for list="{{ items }}" as="it" hint-placeholder-count="4">
+    <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px">
+      <div style="height: 40px; border-radius: 12px; background: {{ it.tint }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #111111">{{ it.tag }}</div>
+      <div style="font-size: 14px; font-weight: 600; line-height: 1.15">{{ it.name }}</div>
+      <div style="font-size: 13px; font-weight: 600; color: #A3350F">{{ it.cost }} XP</div>
+      <sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}">
+        <span class="pill" style="background: #E3F1E7; color: #1E6B3A; justify-content: center">Kode OG-7F3K2</span>
+      </sc-if>
+      <sc-if value="{{ it.canRedeem }}" hint-placeholder-val="{{ true }}">
+        <button class="chip on" onClick="{{ it.redeem }}" style="height: 34px">Tukar</button>
+      </sc-if>
+      <sc-if value="{{ it.short }}" hint-placeholder-val="{{ false }}">
+        <span class="mut" style="font-size: 12px; font-weight: 600; text-align: center; padding: 8px 0">Kurang {{ it.gap }} XP</span>
+      </sc-if>
+    </div>
+  </sc-for>
+</div>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Player-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Player-Passport.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a4 4 0 0 1 7 0M15 10h3M15 14h3"/></svg>Paspor</a>
+<a class="tab" href="Player-Kompetisi.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Kompetisi</a>
+<a class="tab" href="Player-Statistik.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</a>
+<a class="tab on" href="Player-Wallet.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Wallet</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { spent: 0, done: {} }; }
+  renderVals() {
+    const fmt = (n) => n.toLocaleString('id-ID');
+    const balance = 12450 - this.state.spent;
+    const items = [
+      { id: 'v', tag: 'VOUCHER', tint: '#FBE3D8', name: 'Voucher kelas Rp10.000', cost: 10000 },
+      { id: 's', tag: 'GRIP', tint: '#F4F2EF', name: 'Kaos kaki grip OBL', cost: 8000 },
+      { id: 'b', tag: 'BALL', tint: '#F4F2EF', name: 'Bola basket size 7', cost: 32000 },
+      { id: 'j', tag: 'JERSEY', tint: '#FBE3D8', name: 'Jersey latihan OBL', cost: 45000 }
+    ];
+    return {
+      balance: fmt(balance),
+      items: items.map((it) => {
+        const done = !!this.state.done[it.id];
+        const ok = it.cost <= balance;
+        return { ...it, cost: fmt(it.cost), done, canRedeem: !done && ok, short: !done && !ok, gap: fmt(it.cost - balance),
+          redeem: () => this.setState({ spent: this.state.spent + it.cost, done: { ...this.state.done, [it.id]: true } }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

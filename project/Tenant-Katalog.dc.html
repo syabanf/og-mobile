@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tenant · Katalog & voucher</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="position: relative; padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+  <div><span class="lbl">Vibe Sportswear</span><h1 style="margin: 2px 0 0; font-size: 34px; font-weight: 700; line-height: 1; text-transform: uppercase">Katalog</h1></div>
+  <button class="btn" style="background: #C94417; color: #ffffff; height: 44px; padding: 0 16px; font-size: 13px">+ Tambah</button>
+</div>
+<div style="display: flex; gap: 8px">
+  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+  <div class="card" style="display: flex; gap: 12px; align-items: center; padding: 12px 14px">
+    <div style="width: 56px; height: 56px; border-radius: 14px; background: {{ r.tint }}; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center; flex: none">{{ r.tag }}</div>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-size: 15px; font-weight: 600">{{ r.name }}</div>
+      <div style="font-size: 13px; font-weight: 600; color: #A3350F">{{ r.cost }}</div>
+      <div class="mut" style="font-size: 12px">{{ r.meta }}</div>
+    </div>
+    <sc-if value="{{ r.review }}" hint-placeholder-val="{{ false }}">
+      <span class="pill" style="background: #FBE3D8; color: #8E2F0C">Ditinjau OBL</span>
+    </sc-if>
+    <sc-if value="{{ r.live }}" hint-placeholder-val="{{ true }}">
+      <label style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; cursor: pointer">
+        <input type="checkbox" checked="{{ r.on }}" onChange="{{ r.toggle }}" style="width: 22px; height: 22px; margin: 0; accent-color: #C94417">{{ r.onLabel }}
+      </label>
+    </sc-if>
+  </div>
+</sc-for>
+<div class="mut" style="font-size: 12px; line-height: 1.4">Produk dan voucher baru tampil di marketplace setelah tim OBL menyetujui. Harga dalam XP mengikuti rasio yang disepakati di kontrak mitra.</div>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Tenant-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab on" href="Tenant-Katalog.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>Katalog</a>
+<a class="tab" href="Tenant-Penukaran.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>Tukar</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'Produk', off: { b: true } }; }
+  renderVals() {
+    const data = {
+      Produk: [
+        { id: 's', tag: 'GRIP', tint: '#F4F2EF', name: 'Kaos kaki grip OBL', cost: '8.000 XP', meta: 'Stok 64 · ambil di booth atau kirim' },
+        { id: 'j', tag: 'JERSEY', tint: '#FBE3D8', name: 'Jersey latihan OBL', cost: '45.000 XP', meta: 'Stok 18 · S, M, L, XL' },
+        { id: 'b', tag: 'BAG', tint: '#F4F2EF', name: 'Tas sepatu Vibe', cost: '22.000 XP', meta: 'Stok habis' },
+        { id: 'h', tag: 'HOOD', tint: '#FBE3D8', name: 'Hoodie OBL musim perdana', cost: '60.000 XP', meta: 'Diajukan 10 Des', review: true }
+      ],
+      Voucher: [
+        { id: 'v20', tag: '20%', tint: '#FBE3D8', name: 'Diskon 20% belanja online', cost: '15.000 XP', meta: '18 dari 100 terpakai · s.d. 31 Jan' },
+        { id: 'ong', tag: 'ONGKIR', tint: '#F4F2EF', name: 'Gratis ongkir Jabodetabek', cost: '5.000 XP', meta: '42 dari 200 terpakai · s.d. 28 Feb' }
+      ]
+    };
+    const tab = this.state.tab;
+    const off = this.state.off;
+    return {
+      tabs: ['Produk', 'Voucher'].map((label) => ({ label, cls: label === tab ? 'chip on' : 'chip', pick: () => this.setState({ tab: label }) })),
+      rows: data[tab].map((r) => ({
+        ...r, review: !!r.review, live: !r.review, on: !off[r.id], onLabel: off[r.id] ? 'Nonaktif' : 'Aktif',
+        toggle: () => this.setState({ off: { ...off, [r.id]: !off[r.id] } })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

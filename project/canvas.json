@@ -1,0 +1,362 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T04:30:04Z"
+ },
+ "title": "OurGames mobile app: 5 peran",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Masuk · pilih peran",
+   "is_interactive": true
+  },
+  "Player-Home.dc.html": {
+   "x": 0,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Player · Beranda",
+   "is_interactive": true
+  },
+  "Player-Kompetisi.dc.html": {
+   "x": 940,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Player · Kompetisi",
+   "is_interactive": true
+  },
+  "Player-Statistik.dc.html": {
+   "x": 1410,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Player · Statistik",
+   "is_interactive": true
+  },
+  "Player-Wallet.dc.html": {
+   "x": 2820,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Player · Wallet XP",
+   "is_interactive": true
+  },
+  "Guardian-Home.dc.html": {
+   "x": 0,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Guardian · Beranda",
+   "is_interactive": true
+  },
+  "Guardian-Izin.dc.html": {
+   "x": 1410,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Guardian · Izin dari OBL, coach, klub",
+   "is_interactive": true
+  },
+  "Guardian-Booking.dc.html": {
+   "x": 1880,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Guardian · Booking kelas",
+   "is_interactive": true
+  },
+  "Coach-Home.dc.html": {
+   "x": 0,
+   "y": 3432,
+   "w": 390,
+   "h": 844,
+   "title": "Coach · Beranda",
+   "is_interactive": true
+  },
+  "Coach-Absensi.dc.html": {
+   "x": 940,
+   "y": 3432,
+   "w": 390,
+   "h": 844,
+   "title": "Coach · Absensi sesi",
+   "is_interactive": true
+  },
+  "Coach-Asesmen.dc.html": {
+   "x": 1880,
+   "y": 3432,
+   "w": 390,
+   "h": 844,
+   "title": "Coach · Asesmen pemain",
+   "is_interactive": true
+  },
+  "Club-Home.dc.html": {
+   "x": 0,
+   "y": 4576,
+   "w": 390,
+   "h": 844,
+   "title": "Club Owner · Beranda",
+   "is_interactive": true
+  },
+  "Club-Skuad.dc.html": {
+   "x": 470,
+   "y": 4576,
+   "w": 390,
+   "h": 844,
+   "title": "Club Owner · Skuad & kunci roster",
+   "is_interactive": true
+  },
+  "Club-Transfer.dc.html": {
+   "x": 940,
+   "y": 4576,
+   "w": 390,
+   "h": 844,
+   "title": "Club Owner · Review transfer",
+   "is_interactive": true
+  },
+  "Tenant-Home.dc.html": {
+   "x": 0,
+   "y": 5720,
+   "w": 390,
+   "h": 844,
+   "title": "Tenant · Beranda",
+   "is_interactive": true
+  },
+  "Tenant-Katalog.dc.html": {
+   "x": 470,
+   "y": 5720,
+   "w": 390,
+   "h": 844,
+   "title": "Tenant · Katalog & voucher",
+   "is_interactive": true
+  },
+  "Tenant-Penukaran.dc.html": {
+   "x": 940,
+   "y": 5720,
+   "w": 390,
+   "h": 844,
+   "title": "Tenant · Penukaran XP",
+   "is_interactive": true
+  },
+  "Player-Badge.dc.html": {
+   "x": 2350,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Player · Badge",
+   "is_interactive": true
+  },
+  "Guardian-Anak.dc.html": {
+   "x": 940,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Guardian · Badge & pencapaian anak",
+   "is_interactive": true
+  },
+  "Player-Passport.dc.html": {
+   "x": 470,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Player · Paspor pemain",
+   "is_interactive": true
+  },
+  "Player-Riwayat.dc.html": {
+   "x": 1880,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Player · Riwayat laga & training",
+   "is_interactive": true
+  },
+  "Coach-Training.dc.html": {
+   "x": 470,
+   "y": 3432,
+   "w": 390,
+   "h": 844,
+   "title": "Coach · Jadwal training & tawarkan sesi",
+   "is_interactive": true
+  },
+  "Coach-Game.dc.html": {
+   "x": 1410,
+   "y": 3432,
+   "w": 390,
+   "h": 844,
+   "title": "Coach · Laga & feedback pemain",
+   "is_interactive": true
+  },
+  "Club-Coach.dc.html": {
+   "x": 1410,
+   "y": 4576,
+   "w": 390,
+   "h": 844,
+   "title": "Club Owner · Kelola coach",
+   "is_interactive": true
+  },
+  "Club-Liga.dc.html": {
+   "x": 1880,
+   "y": 4576,
+   "w": 390,
+   "h": 844,
+   "title": "Club Owner · Liga & kompetisi",
+   "is_interactive": true
+  },
+  "Onboarding.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · 3 slide",
+   "is_interactive": true
+  },
+  "Guardian-Perkembangan.dc.html": {
+   "x": 470,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Guardian · Perkembangan anak & coach",
+   "is_interactive": true
+  },
+  "Coach-Pemain.dc.html": {
+   "x": 2350,
+   "y": 3432,
+   "w": 390,
+   "h": 844,
+   "title": "Coach · Profil pemain & wali",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Onboarding.dc.html",
+  "Main.dc.html",
+  "Player-Home.dc.html",
+  "Player-Passport.dc.html",
+  "Player-Kompetisi.dc.html",
+  "Player-Statistik.dc.html",
+  "Player-Riwayat.dc.html",
+  "Player-Badge.dc.html",
+  "Player-Wallet.dc.html",
+  "Guardian-Home.dc.html",
+  "Guardian-Izin.dc.html",
+  "Guardian-Booking.dc.html",
+  "Guardian-Perkembangan.dc.html",
+  "Guardian-Anak.dc.html",
+  "Coach-Home.dc.html",
+  "Coach-Training.dc.html",
+  "Coach-Absensi.dc.html",
+  "Coach-Game.dc.html",
+  "Coach-Asesmen.dc.html",
+  "Coach-Pemain.dc.html",
+  "Club-Home.dc.html",
+  "Club-Skuad.dc.html",
+  "Club-Transfer.dc.html",
+  "Club-Coach.dc.html",
+  "Club-Liga.dc.html",
+  "Tenant-Home.dc.html",
+  "Tenant-Katalog.dc.html",
+  "Tenant-Penukaran.dc.html"
+ ],
+ "notes": {
+  "tMulai": {
+   "x": 0,
+   "y": -260,
+   "text": "Mulai",
+   "kind": "title1",
+   "maxW": 2700
+  },
+  "sMulai": {
+   "x": 940,
+   "y": 0,
+   "text": "Satu akun OG untuk semua peran. Layar ini memilih peran untuk demo; di app final peran terbaca dari akun. Klik kartu peran (mode Play) untuk masuk ke beranda tiap peran.",
+   "w": 320,
+   "fill": "orange"
+  },
+  "tPlayer": {
+   "x": 0,
+   "y": 884,
+   "text": "Player",
+   "kind": "title1",
+   "maxW": 3210
+  },
+  "tGuardian": {
+   "x": 0,
+   "y": 2028,
+   "text": "Guardian / Wali",
+   "kind": "title1",
+   "maxW": 2700
+  },
+  "sGuardian": {
+   "x": 2350,
+   "y": 2288,
+   "text": "Pemain di bawah 18 tahun butuh izin wali untuk daftar liga, trial dan kelas berbayar (PRD MVP 1 dan V1).",
+   "w": 320,
+   "fill": "gray"
+  },
+  "tCoach": {
+   "x": 0,
+   "y": 3172,
+   "text": "Coach",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "tClub": {
+   "x": 0,
+   "y": 4316,
+   "text": "Club Owner",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "sClub": {
+   "x": 2350,
+   "y": 4576,
+   "text": "Transfer mengikuti ART PERBASI Pasal 15. Roster dikunci per musim setelah cek skill.",
+   "w": 320,
+   "fill": "gray"
+  },
+  "tTenant": {
+   "x": 0,
+   "y": 5460,
+   "text": "Tenant (mitra)",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "sTenant": {
+   "x": 1410,
+   "y": 5720,
+   "text": "Asumsi: Tenant = mitra brand/venue yang menjual produk dan voucher yang ditukar pakai XP, lalu menerima payout. Ganti kalau definisinya lain.",
+   "w": 320,
+   "fill": "gray"
+  },
+  "sRef": {
+   "x": 1300,
+   "y": 0,
+   "w": 380,
+   "fill": "blue",
+   "text": "Referensi visual (Dribbble):\n1. Sports Onboarding screen, mobile app\nhttps://dribbble.com/shots/26496533-Sports-Onboarding-screen-mobile-App\n2. Athlete Performance Dashboard UI\nhttps://dribbble.com/shots/27575749-Athlete-Performance-Dashboard-UI-Sports-Analytics-SaaS-Admin-P\n3. PaceOS Athlete Performance Dashboard UI\nhttps://dribbble.com/shots/27340453-PaceOS-Athlete-Performance-Dashboard-UI"
+  },
+  "sFlow": {
+   "x": 1720,
+   "y": 0,
+   "w": 420,
+   "fill": "orange",
+   "text": "Alur end-to-end (klik di mode Play):\n1. Daftar liga: Player Kompetisi → izin di Guardian Izin → status di Player Beranda.\n2. Training: Coach Training tawarkan klinik → wali setujui di Guardian Izin → Coach Absensi → catatan tampil di Player Riwayat.\n3. Laga: Club Liga daftarkan tim → Coach Game beri feedback → feedback tampil di Player Beranda; badge baru terlihat juga oleh wali di Guardian Anak.\n4. Klub: Club Coach undang & tugaskan coach ke tim → Club Skuad kunci roster → Club Transfer.\n5. Reward: XP dari laga & kelas → Player Wallet → voucher ditukar di Tenant Penukaran.\nFoto: Unsplash (lisensi gratis), termasuk foto orang di avatar. Semua foto adalah placeholder. Ganti dengan foto pemain OBL asli saat produksi."
+  },
+  "sAkses": {
+   "x": 2180,
+   "y": 0,
+   "w": 520,
+   "fill": "gray",
+   "text": "Siapa melihat apa (mapping antar peran):\n• Statistik pemain: Player (Statistik, Paspor), Wali (Perkembangan), Coach (Profil pemain), Club Owner (Skuad, status cek skill). Tenant tidak melihat.\n• Feedback & asesmen coach: ditulis Coach (Game, Asesmen), dibaca Player (Beranda) dan Wali (Perkembangan).\n• Data coach (nama, lisensi, ulasan): Wali melihat profil singkat di Perkembangan, Player melihat coach di kartu feedback; Club Owner mengelola di Club Coach.\n• Info wali: Coach melihat nama, hubungan dan status izin di Profil pemain. Nomor HP disembunyikan; kontak lewat chat in-app.\n• Izin: Coach dan Klub mengirim permintaan, OBL juga; Wali menyetujui di Izin; status tampil di Profil pemain milik Coach.\n• Kehadiran: dicatat Coach (Absensi), terlihat oleh Player (Riwayat), Wali (Perkembangan) dan Coach (Profil pemain)."
+  }
+ },
+ "designSystems": []
+}

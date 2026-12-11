@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tenant · Penukaran XP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="position: relative; padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div><span class="lbl">Booth &amp; pesanan</span><h1 style="margin: 2px 0 0; font-size: 34px; font-weight: 700; line-height: 1; text-transform: uppercase">Penukaran XP</h1></div>
+<div style="background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); color: #ffffff; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; gap: 14px; align-items: center">
+    <div style="width: 72px; height: 72px; border-radius: 16px; border: 2px dashed #E5582B; display: flex; align-items: center; justify-content: center; flex: none; color: #E5582B"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg></div>
+    <div style="font-size: 14px; line-height: 1.35; color: #D9D3CC">Scan QR di app pemain, atau ketik kode penukaran.</div>
+  </div>
+  <div style="display: flex; gap: 8px">
+    <label for="kode" style="position: absolute; left: -9999px">Kode penukaran</label>
+    <input id="kode" value="OG-7F3K2" style="flex: 1; min-width: 0; height: 48px; border-radius: 14px; border: 0; padding: 0 14px; font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; background: rgba(255,255,255,0.1); color: #ffffff">
+    <button class="btn" onClick="{{ check }}" style="background: #C94417; color: #ffffff; padding: 0 18px">Cek</button>
+  </div>
+</div>
+<sc-if value="{{ found }}" hint-placeholder-val="{{ false }}">
+  <div class="card" style="display: flex; flex-direction: column; gap: 10px; border: 2px solid #C94417">
+    <div style="display: flex; justify-content: space-between"><span class="lbl">Kode valid</span><span class="mut" style="font-size: 12px">dibuat 11 Des 10.42</span></div>
+    <div style="font-size: 18px; font-weight: 600">Kaos kaki grip OBL · 8.000 XP</div>
+    <div class="mut" style="font-size: 13px">Raka P. · U15 · ambil di booth</div>
+    <button class="btn" onClick="{{ hand }}" style="background: {{ handBg }}; color: #ffffff; justify-content: center; padding: 0">{{ handLabel }}</button>
+  </div>
+</sc-if>
+<span class="lbl" style="margin-top: 2px">Menunggu proses</span>
+<div class="card" style="padding: 4px 16px">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(17,17,17,0.08)"><span style="flex: 1"><b style="display: block; font-size: 15px">Jersey latihan · L</b><span class="mut" style="font-size: 12px">Bima S. · kirim ke Jakarta Timur</span></span><span class="pill" style="background: #FBE3D8; color: #8E2F0C">Kirim</span></div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(17,17,17,0.08)"><span style="flex: 1"><b style="display: block; font-size: 15px">Diskon 20% online</b><span class="mut" style="font-size: 12px">Dewi L. · kode dikirim otomatis</span></span><span class="pill" style="background: #E3F1E7; color: #1E6B3A">Selesai</span></div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0"><span style="flex: 1"><b style="display: block; font-size: 15px">Kaos kaki grip · 2 pasang</b><span class="mut" style="font-size: 12px">Fajar N. · ambil di booth Bandung</span></span><span class="pill" style="background: rgba(17,17,17,0.06)">Booth</span></div>
+</div>
+<div class="mut" style="font-size: 12px; line-height: 1.4">XP pemain dipotong saat kode dibuat. Pesanan yang batal mengembalikan XP ke wallet pemain dalam 1×24 jam.</div>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Tenant-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Tenant-Katalog.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>Katalog</a>
+<a class="tab on" href="Tenant-Penukaran.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>Tukar</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { found: false, handed: false }; }
+  renderVals() {
+    const h = this.state.handed;
+    return {
+      found: this.state.found,
+      check: () => this.setState({ found: true }),
+      hand: () => this.setState({ handed: true }),
+      handBg: h ? '#1E6B3A' : '#111111',
+      handLabel: h ? 'Sudah diserahkan' : 'Konfirmasi serah barang'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Guardian · Izin orang tua</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+b{font-weight:600}
+a{color:inherit;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#B9B3AC;min-width:58px;padding:7px 6px;border-radius:22px}
+.tab.on{color:#fff;background:#C94417}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#A3350F}
+.card{padding:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(140,60,20,.10),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.mut{color:#57524D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;font-family:inherit;cursor:pointer}
+.arr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:inherit;font-weight:600;font-size:13px;color:#111;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F2EF; font-family: Barlow, system-ui, sans-serif; color: #111111">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E5582B; opacity: 0.38; filter: blur(70px); top: -80px; right: -90px"></div><div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F2A07B; opacity: 0.4; filter: blur(60px); top: 330px; left: -110px"></div><div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #C94417; opacity: 0.18; filter: blur(80px); bottom: -60px; right: -60px"></div></div>
+<div style="position: relative; padding: 56px 20px 124px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+  <a href="Guardian-Home.dc.html" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.6); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <h1 style="margin: 0; font-size: 26px; font-weight: 700; text-transform: uppercase">Izin wali</h1>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+  <span class="lbl">Permintaan lain · {{ openCount }} menunggu</span>
+  <sc-for list="{{ reqs }}" as="r" hint-placeholder-count="2">
+    <div class="card" style="padding: 10px 12px 10px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="width: 34px; height: 34px; border-radius: 10px; background: {{ r.tint }}; color: #ffffff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">{{ r.from }}</span>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600">{{ r.title }}</div><div class="mut" style="font-size: 12px">{{ r.meta }}</div></div>
+      <sc-if value="{{ r.open }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ r.no }}" aria-label="Tolak" class="chip" style="width: 36px; padding: 0">✕</button>
+        <button onClick="{{ r.yes }}" aria-label="Setujui" class="chip on" style="width: 36px; padding: 0; background: #C94417; border-color: #C94417">✓</button>
+      </sc-if>
+      <sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: {{ r.pillBg }}; color: {{ r.pillFg }}">{{ r.result }}</span></sc-if>
+    </div>
+  </sc-for>
+</div>
+
+<div style="background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); color: #ffffff; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+  <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F29A74">CAMP-BDG-2026 · untuk Nadia (11 th)</span>
+  <div style="font-size: 22px; font-weight: 600; line-height: 1.1; text-transform: uppercase">OBL Youth Skills Camp Bandung 2026</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; color: #BDB7B0; margin-top: 4px">
+    <div>Tanggal<b style="display: block; color: #ffffff; font-size: 14px">20–22 Des</b></div>
+    <div>Kota<b style="display: block; color: #ffffff; font-size: 14px">Bandung</b></div>
+    <div>Biaya<b style="display: block; color: #ffffff; font-size: 14px">Rp0</b></div>
+  </div>
+</div>
+
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+  <div class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 8px 16px">
+    <sc-for list="{{ checks }}" as="c" hint-placeholder-count="3">
+      <label style="display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; font-size: 14px; line-height: 1.35; cursor: pointer">
+        <input type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}" style="width: 22px; height: 22px; margin: 0; accent-color: #C94417; flex: none">
+        <span>{{ c.text }}</span>
+      </label>
+    </sc-for>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px">
+    <button class="btn" onClick="{{ decline }}" style="background: rgba(255,255,255,0.6); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.85); color: #111111; justify-content: center; padding: 0">Tolak</button>
+    <button class="btn" onClick="{{ approve }}" disabled="{{ notReady }}" style="background: {{ approveBg }}; color: #ffffff; padding: 0 6px 0 20px">Beri izin<span class="arr" style="background: #ffffff; color: #C94417"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span></button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
+  <div class="card" style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+    <span style="width: 48px; height: 48px; border-radius: 50%; background: #E3F1E7; color: #1E6B3A; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span>
+    <div style="font-size: 22px; font-weight: 600; text-transform: uppercase">Izin terkirim</div>
+    <div class="mut" style="font-size: 14px; line-height: 1.4">Pendaftaran Nadia lanjut ke tim OBL untuk ditinjau. Ibu dan Nadia mendapat notifikasi saat dikonfirmasi.</div>
+    <a href="Guardian-Home.dc.html" class="btn" style="background: #111111; color: #ffffff; padding: 0 20px">Kembali ke beranda</a>
+  </div>
+</sc-if>
+
+<sc-if value="{{ declined }}" hint-placeholder-val="{{ false }}">
+  <div class="card" style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 22px; font-weight: 600; text-transform: uppercase">Izin ditolak</div>
+    <div class="mut" style="font-size: 14px">Nadia tidak terdaftar di camp ini. Ibu bisa memberi izin lagi selama pendaftaran masih buka.</div>
+    <button class="chip" onClick="{{ reset }}" style="align-self: flex-start; height: 44px">Ubah keputusan</button>
+  </div>
+</sc-if>
+</div>
+<nav style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 66px; background: rgba(17,15,13,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 32px rgba(17,17,17,0.22); border-radius: 33px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px">
+<a class="tab" href="Guardian-Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+<a class="tab" href="Guardian-Perkembangan.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8z"/></svg>Anak</a>
+<a class="tab on" href="Guardian-Izin.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Izin</a>
+<a class="tab" href="Guardian-Booking.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kelas</a>
+<a class="tab" href="Main.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { on: [true, false, false], status: 'pending', reqs: {} }; }
+  renderVals() {
+    const texts = [
+      'Saya wali sah Nadia Pratama dan data di akun OG-nya benar.',
+      'Nadia boleh ikut latihan fisik dan cek skill selama camp.',
+      'OBL boleh mencatat statistik Nadia. Data anak tidak tampil publik.'
+    ];
+    const on = this.state.on;
+    const ready = on.every(Boolean);
+    const s = this.state.status;
+    const reqs = [
+      { id: 'coach', from: 'DH', tint: '#111111', title: 'Klinik shooting · Raka', meta: 'Coach Dimas · Rab 23 Des, 16.00 · Rp0' },
+      { id: 'club', from: 'GM', tint: '#57524D', title: 'Foto laga Raka di media klub', meta: 'Garuda Muda BC · Instagram klub' }
+    ];
+    const answered = this.state.reqs;
+    return {
+      openCount: reqs.filter((r) => !answered[r.id]).length + (s === 'pending' ? 1 : 0),
+      reqs: reqs.map((r) => {
+        const a = answered[r.id];
+        return { ...r, open: !a, closed: !!a, result: a === 'yes' ? 'Disetujui' : 'Ditolak',
+          pillBg: a === 'yes' ? '#E3F1E7' : 'rgba(17,17,17,0.06)', pillFg: a === 'yes' ? '#1E6B3A' : '#57524D',
+          yes: () => this.setState({ reqs: { ...answered, [r.id]: 'yes' } }),
+          no: () => this.setState({ reqs: { ...answered, [r.id]: 'no' } }) };
+      }),
+      pending: s === 'pending', approved: s === 'approved', declined: s === 'declined',
+      checks: texts.map((text, i) => ({ text, on: on[i], toggle: () => this.setState({ on: on.map((v, j) => (j === i ? !v : v)) }) })),
+      notReady: !ready,
+      approveBg: ready ? '#C94417' : '#B9B3AC',
+      approve: () => ready && this.setState({ status: 'approved' }),
+      decline: () => this.setState({ status: 'declined' }),
+      reset: () => this.setState({ status: 'pending' })
+    };
+  }
+}
+</script>
+</body>
+</html>
