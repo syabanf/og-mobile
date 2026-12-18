@@ -2,23 +2,23 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import { canEdit } from '@/lib/access';
 import { COLLS, relatedTo, type Action, type Field } from '@/lib/collections';
-import { rowHref, rowsOf } from '@/lib/format';
+import { goBack, rowHref, rowsOf } from '@/lib/format';
 import { newId, update, useStore } from '@/lib/store';
 import { text, type Row } from '@/lib/types';
 import { Dialog } from './ui';
 
 const NUMERIC = ['number', 'money', 'xp'];
 
-/** Formulir tambah dan ubah, dibangun dari definisi field koleksi. */
-export function RecordForm({ coll, row, preset, onClose }: { coll: string; row?: Row; preset?: Partial<Row>; onClose: () => void }) {
-  const { state, data, all, role } = useStore();
+/** Halaman tambah dan ubah, dibangun dari definisi field koleksi. */
+export function RecordForm({ coll, row, preset }: { coll: string; row?: Row; preset?: Partial<Row> }) {
+  const { data, all } = useStore();
   const router = useRouter();
   const [error, setError] = useState('');
   const def = COLLS[coll];
   const start: Partial<Row> = row ?? { ...def.blank, ...preset };
   const fields = def.fields.filter((f) => !f.ro);
+  const leave = () => goBack(router, row ? rowHref(coll, row.id) : `/${coll}`);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,21 +35,21 @@ export function RecordForm({ coll, row, preset, onClose }: { coll: string; row?:
       else d.data[coll].unshift(next);
       return `${def.title}: ${def.label(next, d.data)} ${row ? 'diubah' : 'ditambahkan'}.`;
     }, { coll, row: next.id });
-    onClose();
-    if (!row && state.role) router.push(rowHref(coll, next.id));
+    if (row) leave(); else router.replace(rowHref(coll, next.id));
   }
   const options = (f: Field) => f.options?.map((o) => [o, o]) ?? rowsOf(data, f.ref!).map((r) => [r.id, COLLS[f.ref!].label(r, all)]);
 
   return (
-    <Dialog kind="side" title={row ? `Ubah ${def.one}` : `Tambah ${def.one}`} onClose={onClose}>
-      <form onSubmit={submit} className="stack">
-        <div className="two">
+    <div className="stack">
+      <div><h1>{row ? `Ubah ${def.one}` : `Tambah ${def.one}`}</h1><p className="mut" style={{ marginTop: 6 }}>{row ? def.label(row, all) : def.intro}</p></div>
+      <form onSubmit={submit} className="card stack">
+        <div className="fields">
           {fields.map((f) => {
             const v = start[f.key];
             if (f.type === 'bool') return <label key={f.key} className="field check"><input type="checkbox" name={f.key} defaultChecked={!!v} />{f.label}</label>;
             const common = { name: f.key, required: f.req, className: 'in', defaultValue: text(v) };
             return (
-              <label key={f.key} className={`field ${f.type === 'area' || f === fields[0] ? 'full' : ''}`}>
+              <label key={f.key} className={`field ${f.type === 'area' ? 'full' : ''}`}>
                 <span>{f.label}{!f.req && <span className="mut" style={{ fontWeight: 400 }}> (opsional)</span>}</span>
                 {f.options || f.ref ? <select {...common}><option value="">Pilih</option>{options(f).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
                   : f.type === 'area' ? <textarea {...common} rows={4} />
@@ -59,9 +59,9 @@ export function RecordForm({ coll, row, preset, onClose }: { coll: string; row?:
           })}
         </div>
         {error && <p role="alert" className="alert">{error}</p>}
-        <div className="foot"><button type="button" className="btn" onClick={onClose}>Batal</button><button className="btn accent" disabled={!canEdit(role, coll)}>Simpan</button></div>
+        <div className="row save"><button type="button" className="btn" onClick={leave}>Batal</button><button className="btn accent">{row ? 'Simpan perubahan' : `Simpan ${def.one}`}</button></div>
       </form>
-    </Dialog>
+    </div>
   );
 }
 

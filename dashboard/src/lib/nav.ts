@@ -17,6 +17,7 @@ const PAGES: (Entry & { roles: Role[]; group: string })[] = [
   { href: '/sistem', label: 'Sistem & privasi', icon: 'pulse', roles: ['admin'], group: 'Platform' }
 ];
 export const canOpen = (role: Role, href: string) => PAGES.some((p) => p.href === href && p.roles.includes(role));
+export const pageLabel = (href: string) => PAGES.find((p) => p.href === href)?.label;
 const pagesFor = (role: Role) => PAGES.filter((p) => p.roles.includes(role));
 
 /** Bar bawah di ponsel: empat halaman yang paling sering dibuka tiap peran. Sisanya ada di Menu. */

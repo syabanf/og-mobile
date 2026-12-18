@@ -62,7 +62,7 @@ export function Cell({ f, row, data, all }: { f: Field; row: Row; data: Data; al
 }
 
 /** Dialog asli browser: fokus terkunci di dalam dan Esc menutup. */
-export function Dialog({ title, kind = 'mid', onClose, children }: { title: string; kind?: 'mid' | 'side' | 'mid find'; onClose: () => void; children: ReactNode }) {
+export function Dialog({ title, kind = 'mid', onClose, children }: { title: string; kind?: 'mid' | 'mid find'; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => { ref.current?.showModal(); }, []);
   return (

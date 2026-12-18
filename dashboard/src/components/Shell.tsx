@@ -6,10 +6,11 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ROLES } from '@/lib/access';
 import { COLLS, todos } from '@/lib/collections';
-import { rowHref } from '@/lib/format';
+import { goBack, rowHref } from '@/lib/format';
 import { TABS, navFor } from '@/lib/nav';
 import { resetDemo, setRole, useStore } from '@/lib/store';
 import type { Role } from '@/lib/types';
+import { Breadcrumbs } from './Breadcrumbs';
 import { Dialog, Empty, Icon } from './ui';
 
 export default function Shell({ children }: { children: ReactNode }) {
@@ -29,11 +30,7 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   const waiting = new Map<string, number>();
   for (const t of todos(data, role)) waiting.set(t.coll, (waiting.get(t.coll) ?? 0) + t.n);
-  const parent = path.split('/').length > 2 ? '/' + path.split('/')[1] : '/ringkasan';
-  function back() {
-    const nav = (window as { navigation?: { canGoBack: boolean } }).navigation;
-    if (nav?.canGoBack) router.back(); else router.push(parent);
-  }
+  const parent = path.slice(0, path.lastIndexOf('/')) || '/ringkasan';
   const close = () => setOpen('');
   const isOn = (href: string) => path === href || path.startsWith(href + '/');
   const onTab = TABS[role].some((t) => isOn(t.href));
@@ -59,10 +56,11 @@ export default function Shell({ children }: { children: ReactNode }) {
       <div className="shell">
         <header className="top">
           <button type="button" className="orb menu-btn" aria-label="Buka menu" onClick={() => setOpen('nav')}><Icon name="menu" /></button>
-          {path !== '/ringkasan' && <button type="button" className="orb" aria-label="Kembali" onClick={back}><Icon name="back" /></button>}
+          {path !== '/ringkasan' && <button type="button" className="orb" aria-label="Kembali" onClick={() => goBack(router, parent)}><Icon name="back" /></button>}
           <button type="button" className="finder" onClick={() => setOpen('find')}><Icon name="search" size={18} /><span className="grow clip">Cari nama, kode atau laga</span><kbd className="num sm">⌘K</kbd></button>
           <button type="button" className="who" aria-label="Akun dan peran" onClick={() => setOpen('me')}><span className="tile" style={{ width: 36, height: 36, borderRadius: '50%', display: 'inline-flex' }}>{ROLES[role].person.split(' ').map((w) => w[0]).join('')}</span><span>{ROLES[role].person}</span></button>
         </header>
+        <Breadcrumbs />
         <main key={path}>{children}</main>
       </div>
       <nav className="tabbar" aria-label="Navigasi bawah">

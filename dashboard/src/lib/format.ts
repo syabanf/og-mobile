@@ -24,6 +24,12 @@ export const rp = (n: number) => 'Rp' + fmt(n);
 export const rowsOf = (data: Data, coll: string): Row[] => data[coll] ?? [];
 export const find = (data: Data, coll: string, id: unknown) => rowsOf(data, coll).find((r) => r.id === id);
 
+/** Kembali ke halaman sebelumnya di dashboard, atau ke `fallback` kalau halaman ini dibuka langsung. */
+export function goBack(router: { back: () => void; push: (href: string) => void }, fallback: string) {
+  const nav = (window as { navigation?: { canGoBack: boolean } }).navigation;
+  if (nav?.canGoBack) router.back(); else router.push(fallback);
+}
+export const addHref = (coll: string, preset: Record<string, string> = {}) => `/${coll}/tambah${Object.keys(preset).length ? '?' + new URLSearchParams(preset) : ''}`;
 export const listHref = (coll: string, params: Record<string, string> = {}) => {
   const q = new URLSearchParams(params).toString();
   return `/${coll}${q ? '?' + q : ''}`;

@@ -1,26 +1,26 @@
 'use client';
 
+import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { ActionDialog, RecordForm } from '@/components/forms';
+import { ActionDialog } from '@/components/forms';
 import { NoAccess, TestMode } from '@/components/notices';
 import { Table } from '@/components/Table';
 import { Empty } from '@/components/ui';
 import { canEdit } from '@/lib/access';
 import { COLLS, fieldOf, rawOf, show, type Action } from '@/lib/collections';
 import { download } from '@/lib/csv';
-import { rowsOf } from '@/lib/format';
+import { addHref, rowsOf } from '@/lib/format';
 import { useStore } from '@/lib/store';
 import { text, type Row } from '@/lib/types';
 
 const PER_PAGE = 20;
-const RESERVED = ['q', 'urut', 'hal', 'tambah'];
+const RESERVED = ['q', 'urut', 'hal'];
 
 export default function ListPage() {
   const { coll } = useParams<{ coll: string }>();
   const params = useSearchParams();
   const { data, all, role } = useStore();
-  const [creating, setCreating] = useState(params.has('tambah'));
   const [picked, setPicked] = useState<string[]>([]);
   const [action, setAction] = useState<Action | null>(null);
   const [toast, setToast] = useState('');
@@ -32,7 +32,6 @@ export default function ListPage() {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value); else next.delete(key);
     if (key !== 'hal') next.delete('hal');
-    next.delete('tambah');
     setPicked([]);
     window.history.replaceState(null, '', `/${coll}${next.size ? '?' + next : ''}`);
   }
@@ -63,14 +62,14 @@ export default function ListPage() {
   const pageIds = visible.filter(canPick).map((r) => r.id);
   const filters = (def.filters ?? []).map((k) => fieldOf(coll, k)!);
   const extra = exact.filter(([k]) => !def.filters?.includes(k));
-  const preset = Object.fromEntries(exact);
+  const add = edit && !def.noCreate && <Link className="btn accent" href={addHref(coll, Object.fromEntries(exact))}>Tambah {def.one}</Link>;
 
   return (
     <div className="stack">
       <div className="row wrap" style={{ alignItems: 'flex-end' }}>
         <div className="grow" style={{ minWidth: 260 }}><h1>{def.title}</h1><p className="mut" style={{ marginTop: 6 }}>{def.intro}</p></div>
         <button type="button" className="btn" disabled={!list.length} onClick={() => { download(coll, list, all); setToast(`${list.length} baris diunduh sebagai CSV`); }}>Unduh CSV</button>
-        {edit && !def.noCreate && <button type="button" className="btn accent" onClick={() => setCreating(true)}>Tambah {def.one}</button>}
+        {add}
       </div>
       <TestMode coll={coll} />
       {states.length > 0 && (
@@ -102,7 +101,7 @@ export default function ListPage() {
           </>
         ) : (
           <Empty title={rows.length ? 'Tidak ada yang cocok dengan filter ini' : `Belum ada ${def.one}`}>
-            {rows.length ? <button type="button" className="btn" onClick={() => window.history.replaceState(null, '', `/${coll}`)}>Hapus filter</button> : edit && !def.noCreate && <button type="button" className="btn accent" onClick={() => setCreating(true)}>Tambah {def.one}</button>}
+            {rows.length ? <button type="button" className="btn" onClick={() => window.history.replaceState(null, '', `/${coll}`)}>Hapus filter</button> : add}
           </Empty>
         )}
       </section>
@@ -112,7 +111,6 @@ export default function ListPage() {
           <button type="button" className="btn dark" onClick={() => setPicked([])}>Batal pilih</button>
         </div>
       )}
-      {creating && <RecordForm coll={coll} preset={preset} onClose={() => { setCreating(false); if (params.has('tambah')) setParam('tambah', ''); }} />}
       {action && <ActionDialog coll={coll} action={action} rows={chosen} onClose={() => setAction(null)} onDone={(t) => { setAction(null); setPicked([]); setToast(t); }} />}
       {toast && <div className="toast" role="status" onAnimationEnd={() => setToast('')} style={{ animation: 'toast 4s both' }}>{toast}</div>}
     </div>
