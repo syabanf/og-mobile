@@ -8,6 +8,7 @@ import { NoAccess, TestMode } from '@/components/notices';
 import { Table } from '@/components/Table';
 import { Empty } from '@/components/ui';
 import { canEdit } from '@/lib/access';
+import { replaceUrl } from '@/lib/base';
 import { COLLS, fieldOf, rawOf, show, type Action } from '@/lib/collections';
 import { download } from '@/lib/csv';
 import { addHref, rowsOf } from '@/lib/format';
@@ -33,7 +34,7 @@ export default function ListPage() {
     if (value) next.set(key, value); else next.delete(key);
     if (key !== 'hal') next.delete('hal');
     setPicked([]);
-    window.history.replaceState(null, '', `/${coll}${next.size ? '?' + next : ''}`);
+    replaceUrl(`/${coll}${next.size ? '?' + next : ''}`);
   }
   const edit = canEdit(role, coll);
   const q = params.get('q') ?? '';
@@ -87,7 +88,7 @@ export default function ListPage() {
             return <select key={f.key} className="in slim" aria-label={f.label} value={params.get(f.key) ?? ''} onChange={(e) => setParam(f.key, e.target.value)}><option value="">{f.label}: semua</option>{named.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>;
           })}
           {extra.map(([k, v]) => { const f = fieldOf(coll, k)!; const sample = rows.find((r) => text(rawOf(f, r, all)) === v); return <button key={k} type="button" className="pill on" aria-label={`Hapus filter ${f.label}`} onClick={() => setParam(k, '')}>{f.label}: {sample ? show(f, sample, all) : v} ×</button>; })}
-          {(q || status || exact.length > 0) && <button type="button" className="more" onClick={() => { setPicked([]); window.history.replaceState(null, '', `/${coll}`); }}>Hapus filter</button>}
+          {(q || status || exact.length > 0) && <button type="button" className="more" onClick={() => { setPicked([]); replaceUrl(`/${coll}`); }}>Hapus filter</button>}
         </div>
         {visible.length ? (
           <>
@@ -101,7 +102,7 @@ export default function ListPage() {
           </>
         ) : (
           <Empty title={rows.length ? 'Tidak ada yang cocok dengan filter ini' : `Belum ada ${def.one}`}>
-            {rows.length ? <button type="button" className="btn" onClick={() => window.history.replaceState(null, '', `/${coll}`)}>Hapus filter</button> : add}
+            {rows.length ? <button type="button" className="btn" onClick={() => replaceUrl(`/${coll}`)}>Hapus filter</button> : add}
           </Empty>
         )}
       </section>

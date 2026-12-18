@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Icon } from '@/components/ui';
 import { ROLES } from '@/lib/access';
+import { BASE } from '@/lib/base';
 import { setRole, useStore } from '@/lib/store';
 import type { Role } from '@/lib/types';
 
@@ -15,7 +16,7 @@ export default function Login() {
   return (
     <div className="login">
       <section className="poster">
-        <Image src="/img/game.jpg" alt="" fill priority sizes="60vw" />
+        <Image src={`${BASE}/img/game.jpg`} alt="" fill priority sizes="60vw" />
         <div className="stack">
           <span className="lbl" style={{ color: '#F29A74' }}>Our Basketball League</span>
           <h1>Dashboard OurGames</h1>

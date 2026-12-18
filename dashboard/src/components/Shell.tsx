@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ROLES } from '@/lib/access';
+import { BASE } from '@/lib/base';
 import { COLLS, todos } from '@/lib/collections';
 import { goBack, rowHref } from '@/lib/format';
 import { TABS, navFor } from '@/lib/nav';
@@ -38,7 +39,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <aside className={`rail ${open === 'nav' ? 'open' : ''}`}>
-        <Link href="/ringkasan" className="brand" onClick={close}><Image src="/icon-192.png" alt="" width={34} height={34} />OurGames</Link>
+        <Link href="/ringkasan" className="brand" onClick={close}><Image src={`${BASE}/icon-192.png`} alt="" width={34} height={34} />OurGames</Link>
         <nav aria-label="Navigasi utama">
           {navFor(role).map(([group, items]) => (
             <div key={group}>

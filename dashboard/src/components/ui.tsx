@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { BASE } from '@/lib/base';
 import { COLLS, rawOf, show, type Field } from '@/lib/collections';
 import { find, rowHref } from '@/lib/format';
 import { text, type Data, type Row } from '@/lib/types';
@@ -47,7 +48,7 @@ export const Tag = ({ children }: { children: string }) => <span className={`tag
 export function Avatar({ row, size = 40 }: { row: Row; size?: number }) {
   const style = { width: size, height: size };
   // eslint-disable-next-line @next/next/no-img-element -- foto lokal berukuran kecil
-  if (row.photo) return <img className="tile" src={text(row.photo)} alt="" style={style} />;
+  if (row.photo) return <img className="tile" src={BASE + text(row.photo)} alt="" style={style} />;
   return <span className="tile" aria-hidden="true" style={style}>{text(row.name).split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>;
 }
 

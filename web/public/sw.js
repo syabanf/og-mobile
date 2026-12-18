@@ -14,7 +14,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const { origin, pathname } = new URL(request.url);
+  if (request.method !== 'GET' || origin !== self.location.origin) return;
+  if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) return; // separate app, always from the network
 
   if (request.mode === 'navigate') {
     event.respondWith(

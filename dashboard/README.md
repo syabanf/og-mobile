@@ -10,7 +10,9 @@ npm run build
 npm start
 ```
 
-Buka http://localhost:3124. Untuk pengembangan pakai `npm run dev`.
+Buka http://localhost:3124/dashboard. Untuk pengembangan pakai `npm run dev`.
+
+Di domain bersama, aplikasi mobile (`../web`) memegang `/` dan meneruskan `/dashboard` ke aplikasi ini. Isi `DASHBOARD_URL` saat build `web` dengan alamat asal dashboard, tanpa `/dashboard`. Nilai bawaannya `http://localhost:3124`.
 
 ## Isi
 

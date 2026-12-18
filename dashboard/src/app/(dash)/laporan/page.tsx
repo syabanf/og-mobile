@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Bars, Columns } from '@/components/charts';
 import { NoAccess } from '@/components/notices';
 import { Card, Cell, Empty } from '@/components/ui';
+import { replaceUrl } from '@/lib/base';
 import { COLLS, fieldOf } from '@/lib/collections';
 import { TODAY, addDays, dec, fmt, listHref, rowHref, rowsOf, rp, tgl } from '@/lib/format';
 import { canOpen } from '@/lib/nav';
@@ -19,7 +20,7 @@ const TABS = [
   { id: 'pembinaan', label: 'Pembinaan', needs: 'assessments', View: Development },
   { id: 'keuangan', label: 'Keuangan', needs: 'bookings', View: Money }
 ];
-const go = (tab: string) => window.history.replaceState(null, '', `/laporan?tab=${tab}`);
+const go = (tab: string) => replaceUrl(`/laporan?tab=${tab}`);
 
 export default function Reports() {
   const { data, role } = useStore();
