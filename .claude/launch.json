@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "obl-pwa", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "web", "start", "--", "-p", "3123"], "port": 3123 }
+    { "name": "obl-pwa", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "web", "start", "--", "-p", "3123"], "port": 3123 },
+    { "name": "obl-dashboard", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "dashboard", "start"], "port": 3124 }
   ]
 }
