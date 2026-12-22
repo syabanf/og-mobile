@@ -254,3 +254,66 @@ main.screen .backlink { display: none; }
   .spark-draw { stroke-dashoffset: 0; }
   .screen > * .card, .screen > * .ink, .screen > * .accent { animation: none; }
 }
+
+/* ---------- Liquid glass: onboarding and sign-in (components/Liquid.tsx) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.orb { position: relative; flex: none; padding: 0; border: 0; border-radius: 50%; overflow: hidden; isolation: isolate; background: #0E0D0C; color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.22), inset 0 0 40px rgba(255,255,255,.08); }
+button.orb { cursor: pointer; }
+.orb-lens { position: absolute; transform: scale(1.22); filter: saturate(1.35) brightness(1.18) contrast(1.05); background: #0E0D0C; pointer-events: none; }
+.orb::before, .orb::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 2; }
+/* Rim: a bright refracting edge with a little colour split, as on thick glass */
+.orb::before { background: radial-gradient(circle, transparent 60%, rgba(255,255,255,.04) 70%, rgba(255,186,150,.32) 86%, rgba(255,255,255,.8) 96.5%, rgba(130,175,255,.55) 100%); mix-blend-mode: screen; }
+.orb::after { background: radial-gradient(ellipse 34% 20% at 33% 19%, rgba(255,255,255,.62), transparent 70%), radial-gradient(ellipse 46% 16% at 62% 93%, rgba(229,88,43,.42), transparent 72%); }
+.orb > :not(.orb-lens) { position: relative; z-index: 1; }
+.orb.move, .orb.move .orb-lens { transition: left .9s cubic-bezier(.25,1.15,.4,1), top .9s cubic-bezier(.25,1.15,.4,1), width .9s cubic-bezier(.25,1.15,.4,1), height .9s cubic-bezier(.25,1.15,.4,1), transform-origin .9s cubic-bezier(.25,1.15,.4,1); }
+.ob.done .orb.move, .ob.done .orb.move .orb-lens { transition-duration: .7s; transition-timing-function: cubic-bezier(.7,0,.6,1); }
+.ob.dragging .orb.move, .ob.dragging .orb.move .orb-lens { transition: none; }
+.orb.drop { animation: orb-drop 1.1s cubic-bezier(.2,1.3,.35,1) both; }
+@keyframes orb-drop { from { opacity: 0; transform: translateY(-60px) scale(.55); filter: blur(6px); } }
+.orb-plus { animation: plus-in .4s .5s cubic-bezier(.2,1.4,.4,1) both; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
+@keyframes plus-in { from { opacity: 0; transform: scale(.3) rotate(-90deg); } }
+
+.ob { height: 100dvh; min-height: 0; background: #0E0D0C; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ob.open { touch-action: pan-y; }
+.ob-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.ob-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,12,.75), rgba(14,13,12,.35) 40%, rgba(14,13,12,.8) 75%, #0E0D0C); transition: opacity .8s; }
+.ob-ui { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px); pointer-events: none; }
+.ob-ui button { pointer-events: auto; }
+.ob-skip { background: none; border: 0; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .1em; padding: 10px 4px; cursor: pointer; }
+.ob-word { margin-top: 12vh; pointer-events: none; }
+.ob-hint { margin: auto auto 0; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .04em; padding: 12px 20px; cursor: pointer; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.ob-hint svg { animation: hint 1.6s ease-in-out infinite; }
+@keyframes hint { 50% { transform: translateY(-6px); } }
+
+.st { position: absolute; left: 0; top: 0; z-index: 2; transition-property: transform, opacity; pointer-events: none; }
+.st-float { display: block; animation: st-float 4.2s ease-in-out infinite alternate; }
+@keyframes st-float { from { transform: translateY(-5px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
+.st-photo, .st-say, .st-tag, .st-icon { display: block; box-shadow: 0 8px 18px rgba(0,0,0,.45); border: 3px solid #fff; }
+.st-photo { width: 74px; height: 56px; border-radius: 10px; background: #333 center / cover; }
+.st-photo.round { width: 54px; height: 54px; border-radius: 50%; }
+.st-say { position: relative; padding: 7px 12px; border-radius: 16px; background: #fff; color: #111; font-size: 14px; font-weight: 700; font-style: italic; white-space: nowrap; }
+.st-say::after { content: ''; position: absolute; left: 14px; bottom: -8px; border: 6px solid transparent; border-top-color: #fff; border-left-color: #fff; }
+.st-tag { padding: 6px 12px; border-radius: 999px; background: #E5582B; color: #fff; font-family: var(--font-mono), monospace; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.st-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.st-icon.orange { background: #E5582B; color: #fff; } .st-icon.dark { background: #1A1816; color: #F29A74; } .st-icon.white { background: #fff; color: #C94417; }
+
+.ob-foot { margin-top: auto; display: flex; flex-direction: column; gap: 18px; }
+.ob-copy { text-align: center; }
+.ob-copy h2 { font-size: 32px; font-weight: 600; line-height: 1.12; }
+.ob-copy p { margin: 10px auto 0; max-width: 300px; font-size: 14px; line-height: 1.5; color: #CFC8C0; animation: section-in .5s 1.1s both; }
+.ob-copy s { position: relative; text-decoration: none; color: rgba(255,255,255,.5); }
+.ob-copy s::after { content: ''; position: absolute; left: -3px; right: -3px; top: 54%; height: 3px; border-radius: 2px; background: #E5582B; transform-origin: left; animation: strike .45s .5s cubic-bezier(.6,0,.2,1) both; }
+@keyframes strike { from { transform: scaleX(0); } }
+.ob-now { display: inline-block; color: #F29A74; animation: now-in .6s .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes now-in { from { opacity: 0; filter: blur(8px); transform: translateX(12px); } }
+.ob-dot { width: 10px; height: 6px; border-radius: 3px; border: 0; padding: 0; cursor: pointer; background: rgba(255,255,255,.3); transition: width .3s, background .3s; }
+.ob-dot.on { width: 28px; background: #E5582B; }
+.ob-cta { height: 56px; border-radius: 28px; border: 0; background: #fff; color: #111; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: transform .15s, background .3s, color .3s; }
+.ob-cta.go { background: #E5582B; color: #fff; box-shadow: 0 14px 34px rgba(201,68,23,.4); }
+.ob-cta:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb.drop, .orb-plus, .st-float, .ob-hint svg, .ob-copy p, .ob-copy s::after, .ob-now { animation: none; }
+}
