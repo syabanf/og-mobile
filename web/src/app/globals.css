@@ -261,15 +261,13 @@ main.screen .backlink { display: none; }
 .orb { position: relative; flex: none; padding: 0; border: 0; border-radius: 50%; overflow: hidden; isolation: isolate; background: #0E0D0C; color: #fff; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.22), inset 0 0 40px rgba(255,255,255,.08); }
 button.orb { cursor: pointer; }
-.orb-lens { position: absolute; transform: scale(1.22); filter: saturate(1.35) brightness(1.18) contrast(1.05); background: #0E0D0C; pointer-events: none; }
+.orb-lens { position: absolute; left: 0; top: 0; transform-origin: 0 0; filter: saturate(1.35) brightness(1.18) contrast(1.05); background: #0E0D0C; pointer-events: none; will-change: transform; }
 .orb::before, .orb::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 2; }
 /* Rim: a bright refracting edge with a little colour split, as on thick glass */
 .orb::before { background: radial-gradient(circle, transparent 60%, rgba(255,255,255,.04) 70%, rgba(255,186,150,.32) 86%, rgba(255,255,255,.8) 96.5%, rgba(130,175,255,.55) 100%); mix-blend-mode: screen; }
 .orb::after { background: radial-gradient(ellipse 34% 20% at 33% 19%, rgba(255,255,255,.62), transparent 70%), radial-gradient(ellipse 46% 16% at 62% 93%, rgba(229,88,43,.42), transparent 72%); }
-.orb > :not(.orb-lens) { position: relative; z-index: 1; }
-.orb.move, .orb.move .orb-lens { transition: left .9s cubic-bezier(.25,1.15,.4,1), top .9s cubic-bezier(.25,1.15,.4,1), width .9s cubic-bezier(.25,1.15,.4,1), height .9s cubic-bezier(.25,1.15,.4,1), transform-origin .9s cubic-bezier(.25,1.15,.4,1); }
-.ob.done .orb.move, .ob.done .orb.move .orb-lens { transition-duration: .7s; transition-timing-function: cubic-bezier(.7,0,.6,1); }
-.ob.dragging .orb.move, .ob.dragging .orb.move .orb-lens { transition: none; }
+.orb-core { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+.ob.done::after { content: ''; position: absolute; inset: 0; z-index: 5; background: #0E0D0C; animation: sheet-fade .4s .32s ease-in both; }
 .orb.drop { animation: orb-drop 1.1s cubic-bezier(.2,1.3,.35,1) both; }
 @keyframes orb-drop { from { opacity: 0; transform: translateY(-60px) scale(.55); filter: blur(6px); } }
 .orb-plus { animation: plus-in .4s .5s cubic-bezier(.2,1.4,.4,1) both; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
@@ -282,7 +280,11 @@ button.orb { cursor: pointer; }
 .ob-ui { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px); pointer-events: none; }
 .ob-ui button { pointer-events: auto; }
 .ob-skip { background: none; border: 0; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .1em; padding: 10px 4px; cursor: pointer; }
-.ob-word { margin-top: 12vh; pointer-events: none; }
+.ob-word { margin-top: 12vh; text-align: center; font-size: 96px; font-weight: 700; line-height: .9; letter-spacing: -.01em; text-shadow: 0 10px 30px rgba(0,0,0,.5); transition: opacity .5s, filter .5s, transform .5s; }
+.ob-word span { color: #E5582B; }
+.ob-word.out { opacity: 0; filter: blur(14px); transform: scale(1.08); }
+.word-in { animation: word-in 1.2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes word-in { from { opacity: 0; filter: blur(14px); transform: scale(.94); letter-spacing: .12em; } }
 .ob-hint { margin: auto auto 0; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .04em; padding: 12px 20px; cursor: pointer; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .ob-hint svg { animation: hint 1.6s ease-in-out infinite; }
 @keyframes hint { 50% { transform: translateY(-6px); } }
@@ -315,5 +317,5 @@ button.orb { cursor: pointer; }
 .ob-cta:active { transform: scale(.98); }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb.drop, .orb-plus, .st-float, .ob-hint svg, .ob-copy p, .ob-copy s::after, .ob-now { animation: none; }
+  .word-in, .orb.drop, .orb-plus, .st-float, .ob-hint svg, .ob-copy p, .ob-copy s::after, .ob-now { animation: none; }
 }

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import Ball from '@/components/Ball';
-import { ChromeWord, GlassOrb, useBoxSize } from '@/components/Liquid';
+import { GlassOrb, useBoxSize } from '@/components/Liquid';
 import { Icon } from '@/components/ui';
 import { useStore, type Role } from '@/lib/store';
 
@@ -64,8 +64,7 @@ export default function Masuk() {
           <GlassOrb r={124} stage={size} stageRef={main} backdrop={<Backdrop />} className="drop"><Ball width={196} /></GlassOrb>
         </div>
 
-        <h1 className="sr-only">Our Basketball League</h1>
-        <div style={{ margin: '-14px -20px -10px' }}><ChromeWord lines={[{ text: 'OUR BASKETBALL', size: 40 }, { text: 'LEAGUE', size: 70, tone: 'ember' }]} /></div>
+        <h1 className="word-in" style={{ textAlign: 'center', fontSize: 40, fontWeight: 700, lineHeight: 1, letterSpacing: '0.01em' }}>OUR BASKETBALL<br /><span style={{ color: '#E5582B' }}>LEAGUE</span></h1>
         <p style={{ margin: '10px auto 0', maxWidth: 300, textAlign: 'center', fontSize: 14, lineHeight: 1.45, color: '#CFC8C0' }}>Basket dulu. Satu akun OG untuk pemain, wali, coach, klub dan mitra.</p>
         <Link href="/obl" transitionTypes={['nav-forward']} style={{ margin: '12px auto 0', fontSize: 13, fontWeight: 600, letterSpacing: '0.08em', color: '#F29A74' }}>LIHAT EVENT & ATURAN OBL ↗</Link>
 

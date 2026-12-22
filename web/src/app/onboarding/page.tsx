@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ChromeWord, GlassOrb, useBoxSize } from '@/components/Liquid';
+import { GlassOrb, useBoxSize } from '@/components/Liquid';
 import { Icon } from '@/components/ui';
 import { useStore } from '@/lib/store';
 
@@ -128,8 +128,8 @@ export default function Onboarding() {
       })}
 
       <GlassOrb
-        r={r} at={{ x: w / 2 - r, y: cy - r }} stage={{ w, h }} backdrop={<Backdrop dim={stage !== 'intro'} />}
-        className="move" onClick={stage === 'intro' ? enter : stage === 'open' ? next : finish} label={stage === 'intro' ? 'Masuk' : last ? 'Mulai dengan akun OG' : 'Slide berikutnya'}
+        r={r} center={{ x: w / 2, y: cy }} ease={lift ? 'none' : stage === 'done' ? 'in' : 'spring'} stage={{ w, h }} backdrop={<Backdrop dim={stage !== 'intro'} />}
+        onClick={stage === 'intro' ? enter : stage === 'open' ? next : finish} label={stage === 'intro' ? 'Masuk' : last ? 'Mulai dengan akun OG' : 'Slide berikutnya'}
       >
         {stage === 'open' && <svg className="orb-plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" /></svg>}
       </GlassOrb>
@@ -143,10 +143,7 @@ export default function Onboarding() {
           {stage !== 'done' && <button type="button" className="ob-skip" onClick={finish}>LEWATI</button>}
         </div>
 
-        <div className="ob-word">
-          <h1 className="sr-only">OurGames, Our Basketball League</h1>
-          <ChromeWord out={stage !== 'intro'} lines={[{ text: 'OUR', size: 104 }, { text: 'GAMES', size: 104, tone: 'ember' }]} />
-        </div>
+        <h1 className={`ob-word word-in${stage !== 'intro' ? ' out' : ''}`}>OUR<br /><span>GAMES</span></h1>
 
         {stage === 'intro' && (
           <button type="button" className="ob-hint" onClick={enter}>
